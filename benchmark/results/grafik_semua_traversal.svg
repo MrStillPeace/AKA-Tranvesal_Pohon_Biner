@@ -11,19 +11,19 @@
 </style>
 <rect class="bg" width="880" height="480" rx="12" />
 <text class="title" x="84" y="34">Perbandingan Tiga Jenis Traversal (Preorder, Inorder, Postorder) — Balanced BST</text>
-<text class="subtitle" x="84" y="54">Seluruh varian traversal iteratif dan rekursif menunjukkan pertumbuhan linear O(n)</text>
+<text class="subtitle" x="84" y="54">Dataset: tourism_rating.csv | Seluruh varian traversal iteratif dan rekursif tumbuh linier O(n)</text>
 <line class="grid" x1="84" y1="408.0" x2="844" y2="408.0" />
 <text class="tick" x="74" y="412.0" text-anchor="end">0.00</text>
 <line class="grid" x1="84" y1="342.0" x2="844" y2="342.0" />
-<text class="tick" x="74" y="346.0" text-anchor="end">1.81</text>
+<text class="tick" x="74" y="346.0" text-anchor="end">0.64</text>
 <line class="grid" x1="84" y1="276.0" x2="844" y2="276.0" />
-<text class="tick" x="74" y="280.0" text-anchor="end">3.63</text>
+<text class="tick" x="74" y="280.0" text-anchor="end">1.28</text>
 <line class="grid" x1="84" y1="210.0" x2="844" y2="210.0" />
-<text class="tick" x="74" y="214.0" text-anchor="end">5.44</text>
+<text class="tick" x="74" y="214.0" text-anchor="end">1.93</text>
 <line class="grid" x1="84" y1="144.0" x2="844" y2="144.0" />
-<text class="tick" x="74" y="148.0" text-anchor="end">7.25</text>
+<text class="tick" x="74" y="148.0" text-anchor="end">2.57</text>
 <line class="grid" x1="84" y1="78.0" x2="844" y2="78.0" />
-<text class="tick" x="74" y="82.0" text-anchor="end">9.06</text>
+<text class="tick" x="74" y="82.0" text-anchor="end">3.21</text>
 <line class="grid" x1="84.0" y1="78" x2="84.0" y2="408" />
 <text class="tick" x="84.0" y="430" text-anchor="middle">0</text>
 <line class="grid" x1="236.0" y1="78" x2="236.0" y2="408" />
@@ -38,80 +38,80 @@
 <text class="tick" x="844.0" y="430" text-anchor="middle">10,000</text>
 <line class="axis" x1="84" y1="78" x2="84" y2="408" />
 <line class="axis" x1="84" y1="408" x2="844" y2="408" />
-<text class="axis-label" x="464.0" y="464" text-anchor="middle">Ukuran Masukan (n = jumlah node destinasi dalam BST)</text>
+<text class="axis-label" x="464.0" y="464" text-anchor="middle">Ukuran Masukan (n = jumlah baris rating tourism_rating.csv dalam BST)</text>
 <text class="axis-label" x="22" y="243.0" text-anchor="middle" transform="rotate(-90 22 243.0)">Running Time Rata-rata (ms)</text>
-<path d="M 84.08 407.95 L 84.76 407.69 L 85.52 407.68 L 87.80 406.88 L 91.60 406.19 L 99.20 404.18 L 117.21 400.11 L 160.00 391.25 L 236.00 365.60 L 464.00 305.83 L 844.00 172.19" fill="none" stroke="#0d5c63" stroke-width="2.6" />
-<circle cx="84.08" cy="407.95" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="84.76" cy="407.69" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="85.52" cy="407.68" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="87.80" cy="406.88" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="91.60" cy="406.19" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="99.20" cy="404.18" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="117.21" cy="400.11" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="160.00" cy="391.25" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="236.00" cy="365.60" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="464.00" cy="305.83" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="844.00" cy="172.19" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
-<path d="M 84.08 407.90 L 84.76 407.68 L 85.52 407.42 L 87.80 406.60 L 91.60 405.24 L 99.20 403.12 L 117.21 402.54 L 160.00 385.62 L 236.00 355.61 L 464.00 273.31 L 844.00 121.04" fill="none" stroke="#0d5c63" stroke-width="2.6" stroke-dasharray="5 4" />
-<polygon points="84.08,402.90 89.08,407.90 84.08,412.90 79.08,407.90" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="84.76,402.68 89.76,407.68 84.76,412.68 79.76,407.68" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="85.52,402.42 90.52,407.42 85.52,412.42 80.52,407.42" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="87.80,401.60 92.80,406.60 87.80,411.60 82.80,406.60" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="91.60,400.24 96.60,405.24 91.60,410.24 86.60,405.24" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="99.20,398.12 104.20,403.12 99.20,408.12 94.20,403.12" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="117.21,397.54 122.21,402.54 117.21,407.54 112.21,402.54" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="160.00,380.62 165.00,385.62 160.00,390.62 155.00,385.62" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="236.00,350.61 241.00,355.61 236.00,360.61 231.00,355.61" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="464.00,268.31 469.00,273.31 464.00,278.31 459.00,273.31" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="844.00,116.04 849.00,121.04 844.00,126.04 839.00,121.04" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
-<path d="M 84.08 407.97 L 84.76 407.78 L 85.52 407.57 L 87.80 406.77 L 91.60 406.02 L 99.20 404.33 L 117.21 402.99 L 160.00 388.42 L 236.00 377.78 L 464.00 303.82 L 844.00 133.06" fill="none" stroke="#2b7a4b" stroke-width="2.6" />
-<circle cx="84.08" cy="407.97" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="84.76" cy="407.78" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="85.52" cy="407.57" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="87.80" cy="406.77" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="91.60" cy="406.02" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="99.20" cy="404.33" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="117.21" cy="402.99" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="160.00" cy="388.42" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="236.00" cy="377.78" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="464.00" cy="303.82" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="844.00" cy="133.06" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
-<path d="M 84.08 407.91 L 84.76 407.65 L 85.52 407.73 L 87.80 406.78 L 91.60 405.51 L 99.20 403.41 L 117.21 397.29 L 160.00 384.51 L 236.00 347.30 L 464.00 253.53 L 844.00 139.91" fill="none" stroke="#2b7a4b" stroke-width="2.6" stroke-dasharray="5 4" />
-<polygon points="84.08,402.91 89.08,407.91 84.08,412.91 79.08,407.91" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="84.76,402.65 89.76,407.65 84.76,412.65 79.76,407.65" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="85.52,402.73 90.52,407.73 85.52,412.73 80.52,407.73" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="87.80,401.78 92.80,406.78 87.80,411.78 82.80,406.78" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="91.60,400.51 96.60,405.51 91.60,410.51 86.60,405.51" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="99.20,398.41 104.20,403.41 99.20,408.41 94.20,403.41" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="117.21,392.29 122.21,397.29 117.21,402.29 112.21,397.29" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="160.00,379.51 165.00,384.51 160.00,389.51 155.00,384.51" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="236.00,342.30 241.00,347.30 236.00,352.30 231.00,347.30" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="464.00,248.53 469.00,253.53 464.00,258.53 459.00,253.53" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="844.00,134.91 849.00,139.91 844.00,144.91 839.00,139.91" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
-<path d="M 84.08 407.95 L 84.76 407.70 L 85.52 407.31 L 87.80 406.55 L 91.60 405.64 L 99.20 402.85 L 117.21 394.43 L 160.00 376.27 L 236.00 348.77 L 464.00 204.06 L 844.00 133.14" fill="none" stroke="#d96b27" stroke-width="2.6" />
-<circle cx="84.08" cy="407.95" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="84.76" cy="407.70" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="85.52" cy="407.31" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="87.80" cy="406.55" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="91.60" cy="405.64" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="99.20" cy="402.85" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="117.21" cy="394.43" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="160.00" cy="376.27" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="236.00" cy="348.77" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="464.00" cy="204.06" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="844.00" cy="133.14" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
-<path d="M 84.08 407.90 L 84.76 407.68 L 85.52 407.39 L 87.80 406.77 L 91.60 406.04 L 99.20 403.46 L 117.21 397.84 L 160.00 382.85 L 236.00 362.47 L 464.00 247.61 L 844.00 162.68" fill="none" stroke="#d96b27" stroke-width="2.6" stroke-dasharray="5 4" />
-<polygon points="84.08,402.90 89.08,407.90 84.08,412.90 79.08,407.90" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="84.76,402.68 89.76,407.68 84.76,412.68 79.76,407.68" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="85.52,402.39 90.52,407.39 85.52,412.39 80.52,407.39" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="87.80,401.77 92.80,406.77 87.80,411.77 82.80,406.77" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="91.60,401.04 96.60,406.04 91.60,411.04 86.60,406.04" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="99.20,398.46 104.20,403.46 99.20,408.46 94.20,403.46" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="117.21,392.84 122.21,397.84 117.21,402.84 112.21,397.84" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="160.00,377.85 165.00,382.85 160.00,387.85 155.00,382.85" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="236.00,357.47 241.00,362.47 236.00,367.47 231.00,362.47" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="464.00,242.61 469.00,247.61 464.00,252.61 459.00,247.61" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="844.00,157.68 849.00,162.68 844.00,167.68 839.00,162.68" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<path d="M 84.08 407.96 L 84.76 407.77 L 85.52 407.62 L 87.80 407.16 L 91.60 405.81 L 99.20 404.46 L 117.21 401.34 L 160.00 390.33 L 236.00 380.22 L 464.00 334.69 L 844.00 264.85" fill="none" stroke="#0d5c63" stroke-width="2.6" />
+<circle cx="84.08" cy="407.96" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="84.76" cy="407.77" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="85.52" cy="407.62" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="87.80" cy="407.16" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="91.60" cy="405.81" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="99.20" cy="404.46" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="117.21" cy="401.34" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="160.00" cy="390.33" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="236.00" cy="380.22" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="464.00" cy="334.69" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="844.00" cy="264.85" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<path d="M 84.08 407.92 L 84.76 407.69 L 85.52 407.52 L 87.80 406.97 L 91.60 405.94 L 99.20 404.23 L 117.21 400.57 L 160.00 390.01 L 236.00 359.88 L 464.00 308.32 L 844.00 215.56" fill="none" stroke="#0d5c63" stroke-width="2.6" stroke-dasharray="5 4" />
+<polygon points="84.08,402.92 89.08,407.92 84.08,412.92 79.08,407.92" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="84.76,402.69 89.76,407.69 84.76,412.69 79.76,407.69" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="85.52,402.52 90.52,407.52 85.52,412.52 80.52,407.52" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="87.80,401.97 92.80,406.97 87.80,411.97 82.80,406.97" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="91.60,400.94 96.60,405.94 91.60,410.94 86.60,405.94" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="99.20,399.23 104.20,404.23 99.20,409.23 94.20,404.23" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="117.21,395.57 122.21,400.57 117.21,405.57 112.21,400.57" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="160.00,385.01 165.00,390.01 160.00,395.01 155.00,390.01" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="236.00,354.88 241.00,359.88 236.00,364.88 231.00,359.88" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="464.00,303.32 469.00,308.32 464.00,313.32 459.00,308.32" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="844.00,210.56 849.00,215.56 844.00,220.56 839.00,215.56" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
+<path d="M 84.08 407.98 L 84.76 407.81 L 85.52 407.60 L 87.80 407.25 L 91.60 406.48 L 99.20 404.72 L 117.21 401.72 L 160.00 394.71 L 236.00 381.06 L 464.00 328.88 L 844.00 272.00" fill="none" stroke="#2b7a4b" stroke-width="2.6" />
+<circle cx="84.08" cy="407.98" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="84.76" cy="407.81" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="85.52" cy="407.60" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="87.80" cy="407.25" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="91.60" cy="406.48" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="99.20" cy="404.72" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="117.21" cy="401.72" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="160.00" cy="394.71" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="236.00" cy="381.06" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="464.00" cy="328.88" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="844.00" cy="272.00" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
+<path d="M 84.08 407.90 L 84.76 407.72 L 85.52 407.34 L 87.80 406.95 L 91.60 405.91 L 99.20 403.29 L 117.21 396.79 L 160.00 386.01 L 236.00 370.65 L 464.00 308.66 L 844.00 166.53" fill="none" stroke="#2b7a4b" stroke-width="2.6" stroke-dasharray="5 4" />
+<polygon points="84.08,402.90 89.08,407.90 84.08,412.90 79.08,407.90" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="84.76,402.72 89.76,407.72 84.76,412.72 79.76,407.72" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="85.52,402.34 90.52,407.34 85.52,412.34 80.52,407.34" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="87.80,401.95 92.80,406.95 87.80,411.95 82.80,406.95" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="91.60,400.91 96.60,405.91 91.60,410.91 86.60,405.91" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="99.20,398.29 104.20,403.29 99.20,408.29 94.20,403.29" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="117.21,391.79 122.21,396.79 117.21,401.79 112.21,396.79" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="160.00,381.01 165.00,386.01 160.00,391.01 155.00,386.01" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="236.00,365.65 241.00,370.65 236.00,375.65 231.00,370.65" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="464.00,303.66 469.00,308.66 464.00,313.66 459.00,308.66" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="844.00,161.53 849.00,166.53 844.00,171.53 839.00,166.53" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
+<path d="M 84.08 407.96 L 84.76 407.74 L 85.52 407.47 L 87.80 406.82 L 91.60 405.58 L 99.20 403.25 L 117.21 396.26 L 160.00 386.93 L 236.00 355.06 L 464.00 284.55 L 844.00 121.04" fill="none" stroke="#d96b27" stroke-width="2.6" />
+<circle cx="84.08" cy="407.96" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="84.76" cy="407.74" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="85.52" cy="407.47" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="87.80" cy="406.82" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="91.60" cy="405.58" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="99.20" cy="403.25" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="117.21" cy="396.26" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="160.00" cy="386.93" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="236.00" cy="355.06" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="464.00" cy="284.55" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="844.00" cy="121.04" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
+<path d="M 84.08 407.86 L 84.76 407.74 L 85.52 407.53 L 87.80 406.99 L 91.60 405.72 L 99.20 402.82 L 117.21 400.23 L 160.00 385.55 L 236.00 373.00 L 464.00 305.09 L 844.00 186.14" fill="none" stroke="#d96b27" stroke-width="2.6" stroke-dasharray="5 4" />
+<polygon points="84.08,402.86 89.08,407.86 84.08,412.86 79.08,407.86" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="84.76,402.74 89.76,407.74 84.76,412.74 79.76,407.74" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="85.52,402.53 90.52,407.53 85.52,412.53 80.52,407.53" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="87.80,401.99 92.80,406.99 87.80,411.99 82.80,406.99" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="91.60,400.72 96.60,405.72 91.60,410.72 86.60,405.72" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="99.20,397.82 104.20,402.82 99.20,407.82 94.20,402.82" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="117.21,395.23 122.21,400.23 117.21,405.23 112.21,400.23" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="160.00,380.55 165.00,385.55 160.00,390.55 155.00,385.55" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="236.00,368.00 241.00,373.00 236.00,378.00 231.00,373.00" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="464.00,300.09 469.00,305.09 464.00,310.09 459.00,305.09" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="844.00,181.14 849.00,186.14 844.00,191.14 839.00,186.14" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
 <rect x="100" y="92" width="310" height="162" rx="8" fill="#ffffff" fill-opacity="0.92" stroke="#dcd8ce" />
 <line x1="114" y1="110" x2="142" y2="110" stroke="#0d5c63" stroke-width="2.6" />
 <circle cx="128" cy="110" r="4" fill="#0d5c63" />

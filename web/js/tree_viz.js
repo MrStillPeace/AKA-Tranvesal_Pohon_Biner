@@ -134,7 +134,7 @@
         });
 
         const title = createSvgEl("title");
-        title.textContent = `#${n.id} ${n.name} (${n.city}) — Rating ★ ${n.rating.toFixed(1)}`;
+        title.textContent = `${n.name} (Place_Id #${n.id}) — Rating ★ ${n.rating.toFixed(2)}`;
         g.appendChild(title);
 
         const circle = createSvgEl("circle", { r: 22, class: "tree-node-circle" });
@@ -145,7 +145,7 @@
           "text-anchor": "middle",
           class: "tree-node-rating",
         });
-        ratingText.textContent = `★${n.rating.toFixed(1)}`;
+        ratingText.textContent = `★${n.rating.toFixed(2)}`;
         g.appendChild(ratingText);
 
         const idText = createSvgEl("text", {

@@ -26,22 +26,22 @@
         </p>
       </div>
 
-      <aside class="dataset-summary" aria-label="Ringkasan Dataset Pariwisata Indonesia">
-        <div class="stat-chip">
-          <span class="stat-value" id="stat-destinations">437</span>
-          <span class="stat-label">Destinasi Unik</span>
-        </div>
+      <aside class="dataset-summary" aria-label="Ringkasan Dataset tourism_rating.csv">
         <div class="stat-chip">
           <span class="stat-value" id="stat-ratings">10.000</span>
-          <span class="stat-label">Data Rating</span>
+          <span class="stat-label">Baris tourism_rating.csv</span>
         </div>
         <div class="stat-chip">
-          <span class="stat-value" id="stat-packages">100</span>
-          <span class="stat-label">Paket Wisata</span>
+          <span class="stat-value" id="stat-places">437</span>
+          <span class="stat-label">Place_Id Unik</span>
         </div>
         <div class="stat-chip">
           <span class="stat-value" id="stat-users">300</span>
-          <span class="stat-label">Wisatawan</span>
+          <span class="stat-label">User_Id Unik</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-value" id="stat-scale">1 – 5</span>
+          <span class="stat-label">Skala Place_Ratings</span>
         </div>
       </aside>
     </div>
@@ -138,7 +138,7 @@
                       <input type="radio" id="scen-dataset" name="scenario" value="dataset" class="visually-hidden">
                       <label for="scen-dataset">
                         <span class="rc-title">Average Case — Urutan Asli Dataset</span>
-                        <span class="rc-sub">Penyisipan sesuai urutan Indonesia Tourism CSV</span>
+                        <span class="rc-sub">Penyisipan sesuai urutan baris tourism_rating.csv</span>
                       </label>
                     </div>
                     <div class="radio-card">
@@ -170,7 +170,7 @@
                     </button>
                   </div>
                   <span id="input-size-hint" class="field-hint">
-                    Rentang 1–20.000 node (n ≤ 437: destinasi unik asli; n ≤ 10.000: diperluas dengan data rating asli).
+                    Rentang 1–20.000 node (sumber tunggal: 10.000 baris asli <code>tourism_rating.csv</code>).
                   </span>
                   <div class="preset-chips" aria-label="Pilihan cepat ukuran input">
                     <button type="button" class="chip-btn" data-size="10">10</button>
@@ -330,24 +330,16 @@
               <search>
                 <form id="rating-search-form" class="search-form-grid" aria-labelledby="search-bst-heading">
                   <div class="field-item">
-                    <label for="search-min-rating">Rating Minimum</label>
-                    <input type="number" id="search-min-rating" name="minRating" min="3.4" max="5.0" step="0.1" value="4.7" required>
+                    <label for="search-min-rating">Rata-rata Rating Minimum</label>
+                    <input type="number" id="search-min-rating" name="minRating" min="1.0" max="5.0" step="0.1" value="3.5" required>
                   </div>
                   <div class="field-item">
-                    <label for="search-max-rating">Rating Maksimum</label>
-                    <input type="number" id="search-max-rating" name="maxRating" min="3.4" max="5.0" step="0.1" value="5.0" required>
+                    <label for="search-max-rating">Rata-rata Rating Maksimum</label>
+                    <input type="number" id="search-max-rating" name="maxRating" min="1.0" max="5.0" step="0.1" value="5.0" required>
                   </div>
                   <div class="field-item">
-                    <label for="filter-city">Filter Kota</label>
-                    <select id="filter-city" name="city">
-                      <option value="ALL">Semua Kota (5 Kota)</option>
-                    </select>
-                  </div>
-                  <div class="field-item">
-                    <label for="filter-category">Filter Kategori</label>
-                    <select id="filter-category" name="category">
-                      <option value="ALL">Semua Kategori</option>
-                    </select>
+                    <label for="filter-min-reviews">Minimal Jumlah Ulasan</label>
+                    <input type="number" id="filter-min-reviews" name="minReviews" min="0" max="100" step="1" value="0">
                   </div>
                   <div class="field-item">
                     <label for="explorer-traversal">Urutan Traversal Tampilan</label>
@@ -367,7 +359,7 @@
                   </div>
                   <div class="field-actions">
                     <button type="submit" class="btn btn-primary">🔍 Cari di BST</button>
-                    <button type="button" id="btn-show-all-dest" class="btn btn-ghost">Tampilkan Semua 437 Destinasi</button>
+                    <button type="button" id="btn-show-all-dest" class="btn btn-ghost">Tampilkan Semua 437 Place_Id</button>
                   </div>
                 </form>
               </search>
@@ -381,8 +373,8 @@
           <section class="card table-card" aria-labelledby="dest-table-heading">
             <div class="card-header-row">
               <div>
-                <h2 id="dest-table-heading">Daftar Destinasi Wisata Indonesia Hasil Traversal / Pencarian BST</h2>
-                <p class="card-desc" id="dest-result-subtitle">Klik tombol "Detail" pada destinasi untuk melihat deskripsi, rata-rata rating pengguna, demografi pengunjung, dan paket wisata terkait.</p>
+                <h2 id="dest-table-heading">Daftar Destinasi (Place_Id) Hasil Traversal / Pencarian BST Rating</h2>
+                <p class="card-desc" id="dest-result-subtitle">Diagregasi murni dari <code>tourism_rating.csv</code>. Klik "Detail" untuk melihat distribusi bintang (★1–★5) dan sampel rating pengguna.</p>
               </div>
               <div class="badge-pill-soft" id="dest-count-badge">0 Destinasi</div>
             </div>
@@ -390,17 +382,17 @@
             <div tabindex="0" role="region" aria-labelledby="dest-table-caption" class="table-wrapper tall-table">
               <table class="data-table dest-table">
                 <caption id="dest-table-caption" class="visually-hidden">
-                  Daftar destinasi wisata Indonesia hasil traversal atau pencarian rating pada BST
+                  Daftar Place_Id dari tourism_rating.csv hasil traversal atau pencarian rating pada BST
                 </caption>
                 <thead>
                   <tr>
                     <th scope="col">Urutan</th>
-                    <th scope="col">Nama Destinasi</th>
-                    <th scope="col">Rating BST</th>
-                    <th scope="col">Kota</th>
-                    <th scope="col">Kategori</th>
-                    <th scope="col">Harga Tiket</th>
-                    <th scope="col">Ulasan</th>
+                    <th scope="col">Place_Id</th>
+                    <th scope="col">Rata-rata Rating (Kunci BST)</th>
+                    <th scope="col">Jumlah Ulasan</th>
+                    <th scope="col">Rating Min</th>
+                    <th scope="col">Rating Maks</th>
+                    <th scope="col">Rating ★5</th>
                     <th scope="col">Aksi</th>
                   </tr>
                 </thead>
@@ -694,7 +686,7 @@ function PostorderRecursive(node, result):
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>Tugas Besar Analisis Kompleksitas Algoritma — Semester Ganjil 2026/2027</p>
-      <p>Dataset: Indonesia Tourism Destination Dataset (437 Destinasi · 10.000 Rating · 100 Paket · 300 Wisatawan)</p>
+      <p>Dataset: <code>tourism_rating.csv</code> — Indonesia Tourism Destination Dataset (10.000 Baris Rating · 437 Place_Id · 300 User_Id)</p>
     </div>
   </footer>
 

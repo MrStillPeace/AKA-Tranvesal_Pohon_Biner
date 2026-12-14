@@ -180,7 +180,7 @@
       ratio,
       faster,
       outputMatches,
-      dataSource: safeN <= 437 ? "437 Destinasi Asli" : "Destinasi + Rating Asli",
+      dataSource: "tourism_rating.csv",
     };
   }
 

@@ -498,65 +498,41 @@
   }
 
   /**
-   * Menyediakan n rekaman data wisata berbasis 100% Indonesia Tourism Destination Dataset:
-   * - Untuk n <= 437: 437 destinasi unik asli dari tourism_with_id.csv
-   * - Untuk 437 < n <= 10.000: diperluas menggunakan entri asli tourism_rating.csv
-   * - Untuk n > 10.000: pengulangan deterministik dari dataset rating
+   * Menyediakan n rekaman data rating murni dari berkas tunggal tourism_rating.csv
+   * (User_Id, Place_Id, Place_Ratings — 10.000 baris asli).
    */
   function getTourismRecords(n, dataset) {
-    const baseDestinations = dataset.destinations;
-    const placeMap = new Map();
-    for (let i = 0; i < baseDestinations.length; i++) {
-      placeMap.set(baseDestinations[i].id, baseDestinations[i]);
-    }
-
+    const ratings = dataset.ratingRecords;
     const records = [];
-    const baseTake = Math.min(n, baseDestinations.length);
-    for (let i = 0; i < baseTake; i++) {
-      const d = baseDestinations[i];
+    for (let i = 0; i < n; i++) {
+      const [userId, placeId, placeRating] = ratings[i % ratings.length];
       records.push({
-        recordId: d.id,
-        placeId: d.id,
-        name: d.name,
-        city: d.city,
-        category: d.category,
-        price: d.price,
-        rating: d.rating,
-        timeMinutes: d.timeMinutes,
-        description: d.description,
-        reviewCount: d.reviewCount,
-        avgUserRating: d.avgUserRating,
-        avgVisitorAge: d.avgVisitorAge,
-        topVisitorOrigin: d.topVisitorOrigin,
-        packageIds: d.packageIds,
+        recordId: i + 1,
+        userId,
+        placeId,
+        name: `Destinasi #${placeId}`,
+        rating: placeRating,
       });
     }
-
-    if (n > baseDestinations.length) {
-      const ratings = dataset.ratingRecords;
-      let nextId = baseDestinations.length + 1;
-      let idx = 0;
-      while (records.length < n) {
-        const [userId, placeId, userRating] = ratings[idx % ratings.length];
-        const place = placeMap.get(placeId) || baseDestinations[idx % baseDestinations.length];
-        const blended = Math.round((place.rating * 0.7 + userRating * 0.3) * 100) / 100;
-        records.push({
-          recordId: nextId,
-          placeId: place.id,
-          name: place.name,
-          city: place.city,
-          category: place.category,
-          price: place.price,
-          rating: blended,
-          userId,
-          userRating,
-        });
-        nextId += 1;
-        idx += 1;
-      }
-    }
-
     return records;
+  }
+
+  /**
+   * Menyediakan 437 destinasi unik (Place_Id) beserta rata-rata rating yang
+   * diagregasi murni dari data/tourism_rating.csv.
+   */
+  function getPlaceSummaryRecords(dataset) {
+    return dataset.places.map((p) => ({
+      recordId: p.placeId,
+      placeId: p.placeId,
+      name: p.name,
+      rating: p.avgRating,
+      reviewCount: p.reviewCount,
+      minRating: p.minRating,
+      maxRating: p.maxRating,
+      starCounts: p.starCounts,
+      sampleRatings: p.sampleRatings,
+    }));
   }
 
   function buildBSTForScenario(records, scenario) {
@@ -578,6 +554,7 @@
     RatingBST,
     compareRecords,
     getTourismRecords,
+    getPlaceSummaryRecords,
     buildBSTForScenario,
   };
 })(window);

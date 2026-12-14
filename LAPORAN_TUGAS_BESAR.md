@@ -23,37 +23,38 @@
 ## 3. Deskripsi Studi Kasus Permasalahan
 
 ### 3.1 Latar Belakang Masalah Pariwisata
-Sektor pariwisata Indonesia memiliki ratusan hingga ribuan destinasi wisata yang tersebar di berbagai kota besar dengan variasi kategori, harga tiket, dan tingkat kepuasan wisatawan (*rating*). Ketika sebuah sistem rekomendasi atau portal wisata perlu menampilkan daftar destinasi terurut berdasarkan *rating*, menyaring destinasi pada rentang *rating* tertentu (misalnya destinasi unggulan ber-rating `4.7 – 5.0`), atau menyalin serta mengagregasi struktur indeks destinasi secara berulang, penyimpanan data dalam bentuk larik (*array*) tak terurut memaksa pencarian linear berbiaya $O(n)$ untuk setiap kueri.
+Dalam sistem rekomendasi pariwisata Indonesia, ribuan penilaian wisatawan (*rating*) terhadap berbagai destinasi wisata terus masuk setiap waktu. Ketika sistem perlu menampilkan destinasi secara terurut berdasarkan *rating*, mencari destinasi dengan *rating* pada rentang tertentu, atau menyalin serta mengagregasi struktur indeks *rating* secara berulang, penyimpanan pada larik (*array*) tak terurut memaksa pemindaian linear berbiaya $O(n)$ pada setiap kueri.
 
-Untuk menjawab kebutuhan tersebut, data destinasi wisata disusun ke dalam **Binary Search Tree (BST)** berdasarkan atribut **rating**. Dengan struktur BST, setiap node menyimpan kunci komposit `(Rating, Record_Id)` sehingga:
-1. Seluruh destinasi dengan *rating* lebih kecil berada pada subpohon kiri (*left subtree*), dan *rating* lebih besar berada pada subpohon kanan (*right subtree*).
-2. Kunci komposit dengan *tie-breaker* `Record_Id` memastikan destinasi dengan *rating* identik (misalnya terdapat 98 destinasi ber-rating `4.5` pada dataset) tetap tersimpan unik sebagai node terpisah tanpa menimpa data.
-3. Pencarian rentang *rating* dapat memangkas cabang pohon yang berada di luar batas pencarian (*BST Pruning*), mengurangi jumlah node yang diperiksa secara signifikan dibandingkan pemindaian linear. Pada uji 437 destinasi asli dalam *Balanced BST* ($h = 9$), pencarian destinasi unggulan dengan rating `4.7 – 5.0` menemukan seluruh **55 destinasi** hanya dengan memeriksa **63 node** — menghemat **85,6%** pemeriksaan dibandingkan pemindaian linear (437 node).
+Sebagai solusi, data rating pariwisata disusun ke dalam **Binary Search Tree (BST)** berdasarkan atribut **rating** dengan kunci komposit `(Rating, Record_Id)`:
+1. Seluruh entri dengan *rating* lebih kecil berada pada subpohon kiri (*left subtree*), sedangkan *rating* lebih besar berada pada subpohon kanan (*right subtree*).
+2. *Tie-breaker* `Record_Id` memastikan seluruh entri dengan nilai `Place_Ratings` identik (skala `1–5`) tetap tersimpan sebagai node unik tanpa menimpa data.
+3. Pencarian rentang *rating* dapat memangkas cabang pohon di luar batas pencarian (*BST Pruning*). Pada 437 `Place_Id` unik yang diagregasi rata-rata ratingnya dari `tourism_rating.csv` dalam *Balanced BST* ($h = 9$), pencarian destinasi ber-rating tinggi `3.5 – 5.0` menemukan seluruh **37 destinasi** hanya dengan memeriksa **43 dari 437 node** — menghemat **90,2%** pemeriksaan dibandingkan pemindaian linear.
 
 ### 3.2 Dataset yang Digunakan
-Penelitian ini menggunakan 4 berkas asli dari **Indonesia Tourism Destination Dataset** yang tersimpan pada direktori `data/`:
+Penelitian ini menggunakan **satu berkas dataset tunggal** yaitu `data/tourism_rating.csv` dari **Indonesia Tourism Destination Dataset**:
 
-| Berkas Dataset | Jumlah Baris | Atribut Utama | Peran dalam Sistem |
-| :--- | :---: | :--- | :--- |
-| `tourism_with_id.csv` | 437 | `Place_Id`, `Place_Name`, `Category`, `City`, `Price`, `Rating`, `Time_Minutes`, `Lat`, `Long` | Data inti 437 destinasi unik (5 kota: Yogyakarta 126, Bandung 124, Jakarta 84, Semarang 57, Surabaya 46; 6 kategori; rentang rating `3.4 – 5.0`). |
-| `tourism_rating.csv` | 10.000 | `User_Id`, `Place_Id`, `Place_Ratings` | Memperkaya jumlah ulasan & rata-rata rating tiap destinasi, serta menyediakan skala data asli hingga $n = 10.000$ node untuk pengujian kompleksitas waktu. |
-| `package_tourism.csv` | 100 | `Package`, `City`, `Place_Tourism1..5` | Relasi paket wisata untuk tampilan detail destinasi pada aplikasi web. |
-| `user.csv` | 300 | `User_Id`, `Location`, `Age` | Demografi rata-rata usia dan asal wisatawan terbanyak per destinasi. |
+| Atribut / Statistik | Nilai Aktual (`tourism_rating.csv`) |
+| :--- | :--- |
+| Jumlah baris data | **10.000 baris** (`User_Id`, `Place_Id`, `Place_Ratings`) |
+| Jumlah `Place_Id` unik | **437 destinasi wisata** |
+| Jumlah `User_Id` unik | **300 wisatawan** |
+| Skala `Place_Ratings` | Bilangan bulat **1 – 5** (`★1`: 1.706, `★2`: 2.071, `★3`: 2.096, `★4`: 2.106, `★5`: 2.021) |
+| Rentang rata-rata rating per `Place_Id` | **2,00 – 3,97** (122 nilai desimal unik) |
 
 ### 3.3 Peran Traversal Pohon Biner (Preorder, Inorder, Postorder)
-Setelah data destinasi wisata tersusun dalam BST berbasis *rating*, operasi **Traversal Pohon Biner** ($O(n)$) diperlukan untuk mengunjungi seluruh $n$ node secara sistematis:
-- **Inorder Traversal (Left → Root → Right):** Menghasilkan seluruh destinasi dalam urutan *rating* menaik (atau terbalik untuk peringkat tertinggi ke terendah) tanpa perlu menjalankan algoritma pengurutan tambahan.
-- **Preorder Traversal (Root → Left → Right):** Mengunjungi akar terlebih dahulu sebelum subpohonnya; berguna untuk serialisasi, *backup*, atau menyalin topologi BST indeks destinasi.
-- **Postorder Traversal (Left → Right → Root):** Memproses kedua subpohon anak sebelum induknya; berguna untuk agregasi statistik subpohon (*bottom-up*) maupun dealokasi memori pohon.
+Setelah data tersusun ke dalam BST berbasis *rating*, operasi **Traversal Pohon Biner** ($O(n)$) digunakan untuk mengunjungi seluruh $n$ node secara sistematis:
+- **Inorder Traversal (Left → Root → Right):** Menghasilkan seluruh entri terurut dari *rating* terendah ke tertinggi (atau sebaliknya) tanpa pengurutan tambahan.
+- **Preorder Traversal (Root → Left → Right):** Mengunjungi akar terlebih dahulu; berguna untuk serialisasi, *backup*, atau kloning struktur BST.
+- **Postorder Traversal (Left → Right → Root):** Memproses anak sebelum induk; berguna untuk agregasi statistik subpohon dari bawah ke atas (*bottom-up*) maupun dealokasi pohon.
 
-Permasalahan utama dalam Analisis Kompleksitas Algoritma yang dikaji pada tugas besar ini adalah: **meskipun pendekatan iteratif dan rekursif untuk ketiga traversal tersebut sama-sama memiliki kelas kompleksitas waktu $O(n)$, bagaimana perbandingan efisiensi nyata (*running time*), penggunaan ruang memori (*stack depth*), dan ketahanan kedua pendekatan pada skenario terbaik (*Balanced BST*), rata-rata (*urutan asli dataset*), dan terburuk (*Skewed BST*) hingga $n = 10.000$?**
+Fokus utama tugas besar ini adalah membandingkan efisiensi nyata (*running time*), penggunaan ruang (*stack depth*), dan ketahanan algoritma **Iteratif vs Rekursif** pada skenario **Best Case (Balanced BST)**, **Average Case (Urutan Asli `tourism_rating.csv`)**, dan **Worst Case (Skewed BST)** untuk ukuran masukan $n = 1$ hingga $n = 10.000$.
 
 ---
 
 ## 4. Deskripsi Algoritma Iteratif dan Rekursif
 
 ### 4.1 Struktur Node dan Kunci Komposit BST
-Setiap node BST menyimpan `(rating, recordId, data, left, right)` dengan fungsi pembanding deterministik:
+Setiap node BST menyimpan `(rating, recordId, data, left, right)` dengan pembanding deterministik:
 
 ```text
 function CompareKey(a, b):
@@ -63,14 +64,12 @@ function CompareKey(a, b):
 ```
 
 ### 4.2 Algoritma Traversal Iteratif (Explicit Stack)
-Pendekatan iteratif menggantikan mekanisme pemanggilan fungsi berulang dengan sebuah struktur data **Explicit Stack** yang dialokasikan di memori *heap*.
+Pendekatan iteratif menggantikan rekursi dengan struktur data **Explicit Stack** di memori *heap*.
 
-#### a. Inorder Iteratif
 ```text
+// 1. INORDER ITERATIF — O(n)
 function InorderIterative(root):
-    stack ← []
-    result ← []
-    curr ← root
+    stack ← [], result ← [], curr ← root
     while curr ≠ null or stack is not empty:
         while curr ≠ null:
             stack.push(curr)
@@ -79,33 +78,24 @@ function InorderIterative(root):
         result.push(curr.data)
         curr ← curr.right
     return result
-```
 
-#### b. Preorder Iteratif
-```text
+// 2. PREORDER ITERATIF — O(n)
 function PreorderIterative(root):
     if root = null then return []
-    stack ← [root]
-    result ← []
+    stack ← [root], result ← []
     while stack is not empty:
         curr ← stack.pop()
         result.push(curr.data)
         if curr.right ≠ null then stack.push(curr.right)
         if curr.left  ≠ null then stack.push(curr.left)
     return result
-```
 
-#### c. Postorder Iteratif (Single Stack + Pointer `lastVisited`)
-```text
+// 3. POSTORDER ITERATIF (1-Stack) — O(n)
 function PostorderIterative(root):
-    stack ← []
-    result ← []
-    curr ← root
-    lastVisited ← null
+    stack ← [], result ← [], curr ← root, lastVisited ← null
     while curr ≠ null or stack is not empty:
         if curr ≠ null:
-            stack.push(curr)
-            curr ← curr.left
+            stack.push(curr); curr ← curr.left
         else:
             peek ← stack.top()
             if peek.right ≠ null and lastVisited ≠ peek.right:
@@ -117,17 +107,11 @@ function PostorderIterative(root):
 ```
 
 #### Analisis Kompleksitas Asimtotik Algoritma Iteratif
-- **Operasi Dasar:** Operasi `push`, `pop`, pengecekan pointer, dan kunjungan node (`result.push`).
-- **Kompleksitas Waktu:** Pada Inorder, Preorder, maupun Postorder iteratif, setiap node dari $n$ node dimasukkan ke *stack* tepat **1 kali** dan dikeluarkan tepat **1 kali** (pada Postorder 1-stack, setiap node di-*peek* paling banyak 2 kali). Total operasi dasar adalah:
-  $$T_{\text{iter}}(n) = c_1 \cdot n + c_2 \cdot n + c_3 \cdot n = (c_1 + c_2 + c_3)n = \Theta(n) \in O(n)$$
-- **Kompleksitas Ruang:** Menyimpan simpul aktif sepanjang lintasan dari akar ke daun terdalam pada *heap stack*, yakni $S_{\text{iter}}(n) = O(h)$:
-  - *Best Case (Balanced BST):* $h = \lfloor \log_2 n \rfloor + 1 \implies S_{\text{iter}}(n) = O(\log n)$.
-  - *Worst Case (Skewed BST):* $h = n \implies S_{\text{iter}}(n) = O(n)$ di memori *heap* (aman dari batas *call stack*).
-
----
+- **Kompleksitas Waktu:** Setiap dari $n$ node di-`push` tepat 1 kali dan di-`pop` tepat 1 kali ke dalam *explicit stack* (pada Postorder 1-stack, setiap node di-*peek* paling banyak 2 kali), sehingga:
+  $$T_{\text{iter}}(n) = (c_1 + c_2 + c_3)n = \Theta(n) \in O(n)$$
+- **Kompleksitas Ruang:** $S_{\text{iter}}(n) = O(h)$ di memori *heap* — yakni $O(\log n)$ pada *Balanced BST* (Best Case) dan $O(n)$ pada *Skewed BST* (Worst Case), **bebas risiko *Call Stack Overflow***.
 
 ### 4.3 Algoritma Traversal Rekursif (Implicit Call Stack)
-Pendekatan rekursif mengikuti definisi induktif pohon biner secara langsung, di mana status penelusuran disimpan secara implisit pada **Call Stack** sistem operasi / runtime.
 
 ```text
 function InorderRecursive(node, result):
@@ -150,80 +134,67 @@ function PostorderRecursive(node, result):
 ```
 
 #### Analisis Kompleksitas Asimtotik Algoritma Rekursif
-Misalkan pohon memiliki $n$ node, dengan $k$ node pada subpohon kiri dan $n - k - 1$ node pada subpohon kanan ($0 \le k \le n - 1$).
+Misalkan pohon berukuran $n$ memiliki $k$ node di subpohon kiri dan $n - k - 1$ node di subpohon kanan ($0 \le k \le n - 1$):
 - **Relasi Rekurensi:**
-  $$T(0) = c_0$$
-  $$T(n) = T(k) + T(n - k - 1) + c \quad \text{untuk } n \ge 1$$
-- **Pembuktian dengan Metode Substitusi:**
-  Hipotesis: $T(m) = (c + c_0)m + c_0$ untuk semua $m \ge 0$.
-  - *Basis ($m = 0$):* $T(0) = (c + c_0)(0) + c_0 = c_0$ (terbukti).
-  - *Langkah Induksi:*
-    $$T(n) = \big[(c + c_0)k + c_0\big] + \big[(c + c_0)(n - k - 1) + c_0\big] + c$$
-    $$T(n) = (c + c_0)(n - 1) + 2c_0 + c = (c + c_0)n - c - c_0 + 2c_0 + c$$
-    $$T(n) = (c + c_0)n + c_0 = \Theta(n) \in O(n)$$
-  Perhatikan bahwa variabel $k$ saling menghilangkan, sehingga **kompleksitas waktu asimtotik traversal rekursif selalu $\Theta(n)$ baik pada *Balanced BST* ($k \approx n/2$) maupun *Skewed BST* ($k = n - 1$ atau $k = 0$)**.
-- **Kompleksitas Ruang:** Membutuhkan $h$ *activation frame* bersamaan di *call stack*, yakni $S_{\text{rek}}(n) = O(h)$:
-  - *Best Case (Balanced BST):* $O(\log n)$ frame.
-  - *Worst Case (Skewed BST):* $O(n)$ frame pada *call stack* yang memiliki kapasitas terbatas (di Python default `1.000` frame; di engine V8 Browser ~`8.000 – 10.000` frame), sehingga berisiko tinggi menimbulkan **`RecursionError` / `Stack Overflow`**.
+  $$T(0) = c_0, \qquad T(n) = T(k) + T(n - k - 1) + c$$
+- **Pembuktian Substitusi:** Dengan hipotesis $T(m) = (c + c_0)m + c_0$:
+  $$T(n) = \big[(c + c_0)k + c_0\big] + \big[(c + c_0)(n - k - 1) + c_0\big] + c = (c + c_0)n + c_0 = \Theta(n) \in O(n)$$
+  Variabel $k$ saling menghilangkan, sehingga waktu eksekusi asimtotik selalu $\Theta(n)$ terlepas dari bentuk pohon.
+- **Kompleksitas Ruang:** $S_{\text{rek}}(n) = O(h)$ *activation frame* pada *call stack*. Pada *Skewed BST* ($h = n$), kebutuhan *call stack* $O(n)$ melampaui batas bawaan runtime (Python default `1.000` frame; Browser V8 ~`8.000–10.000` frame) dan menyebabkan **`RecursionError` / `Stack Overflow`**.
 
 ---
 
 ## 5. Hasil Pengujian Empiris & Grafik Perbandingan Running Time
 
-Pengujian dilakukan pada 11 ukuran masukan $n \in \{1, 10, 20, 50, 100, 200, 437, 1000, 2000, 5000, 10000\}$ dengan 3 skenario struktur BST (*Best Case — Balanced*, *Average Case — Urutan Dataset Asli*, dan *Worst Case — Skewed*) menggunakan dua lingkungan uji:
-1. **Python 3.11.3** (`benchmark/bst_benchmark.py`) dengan timer nanodetik `time.perf_counter_ns()` dan rata-rata pengulangan adaptif (batas rekursi sementara dinaikkan ke `25.000` agar kurva penuh hingga $n = 10.000$ tetap dapat diamati sambil menandai titik batas *default* `1.000`).
-2. **Aplikasi Web Interaktif (JavaScript / Chromium V8)** (`web/index.html`) menggunakan `performance.now()` dengan pengulangan adaptif dan *JIT warm-up*.
+Pengujian dijalankan pada 11 ukuran masukan ($n = 1, 10, 20, 50, 100, 200, 437, 1000, 2000, 5000, 10000$) murni menggunakan `data/tourism_rating.csv` pada Python 3.11.3 (`benchmark/bst_benchmark.py`, timer `perf_counter_ns()`) dan diverifikasi pula secara *real-time* pada aplikasi web (`web/index.html`). Seluruh urutan output iteratif dan rekursif terverifikasi **100% identik**.
 
-Seluruh hasil urutan output antara Iteratif dan Rekursif diverifikasi **100% identik** di semua kasus yang berhasil dieksekusi.
-
-### 5.1 Tabel Hasil — Skenario Best Case (Balanced BST, Inorder)
+### 5.1 Skenario Best Case — Balanced BST (Inorder)
 
 | Input Size ($n$) | Tinggi Pohon ($h$) | Iteratif Python (ms) | Rekursif Python (ms) | Rasio R / I | Max Stack (Iter / Rek) |
 | ---: | ---: | ---: | ---: | :---: | :---: |
-| 1 | 1 | 0,00124 | 0,00282 | 2,27× | 1 / 1 |
-| 10 | 4 | 0,00839 | 0,00869 | 1,04× | 3 / 4 |
-| 20 | 5 | 0,00881 | 0,01591 | 1,80× | 4 / 5 |
-| 50 | 6 | 0,03076 | 0,03853 | 1,25× | 5 / 6 |
-| 100 | 7 | 0,04962 | 0,07571 | 1,53× | 6 / 7 |
-| 200 | 8 | 0,10483 | 0,13406 | 1,28× | 7 / 8 |
-| 437 | 9 | 0,21679 | 0,15007 | 0,69× | 8 / 9 |
-| 1.000 | 10 | 0,45999 | 0,61469 | 1,34× | 9 / 10 |
-| 2.000 | 11 | 1,16451 | 1,43903 | 1,24× | 10 / 11 |
-| 5.000 | 13 | 2,80616 | 3,69935 | 1,32× | 12 / 13 |
-| 10.000 | 14 | 6,47683 | 7,88157 | 1,22× | 13 / 14 |
-
-> **Verifikasi pada Aplikasi Web (V8 JS, Balanced Inorder, $n = 10.000$, $h = 14$):** Iteratif selesai dalam **0,2660 ms**, Rekursif **0,6909 ms** (Iteratif **2,60× lebih cepat**, kedalaman stack `13 / 14`).
+| 1 | 1 | 0,00036 | 0,00081 | 2,23× | 1 / 1 |
+| 10 | 4 | 0,00222 | 0,00298 | 1,34× | 3 / 4 |
+| 20 | 5 | 0,00369 | 0,00466 | 1,26× | 4 / 5 |
+| 50 | 6 | 0,00818 | 0,01006 | 1,23× | 5 / 6 |
+| 100 | 7 | 0,02125 | 0,02006 | 0,94× | 6 / 7 |
+| 200 | 8 | 0,03438 | 0,03665 | 1,07× | 7 / 8 |
+| 437 | 9 | 0,06481 | 0,07222 | 1,11× | 8 / 9 |
+| 1.000 | 10 | 0,17182 | 0,17499 | 1,02× | 9 / 10 |
+| 2.000 | 11 | 0,27014 | 0,46793 | 1,73× | 10 / 11 |
+| 5.000 | 13 | 0,71291 | 0,96940 | 1,36× | 12 / 13 |
+| 10.000 | 14 | 1,39213 | 1,87144 | 1,34× | 13 / 14 |
 
 ![Grafik Running Time Inorder — Best Case Balanced BST](benchmark/results/grafik_balanced_inorder.svg)
 
-### 5.2 Tabel Hasil — Skenario Average Case (Urutan Asli Dataset Pariwisata, Inorder)
+### 5.2 Skenario Average Case — Urutan Asli `tourism_rating.csv` (Inorder)
 
-| Input Size ($n$) | Tinggi Ideal ($\lfloor\log_2 n\rfloor+1$) | Tinggi Aktual ($h$) | Iteratif Python (ms) | Rekursif Python (ms) | Rasio R / I | Max Stack (Iter / Rek) |
-| ---: | ---: | ---: | ---: | ---: | :---: | :---: |
-| 50 | 6 | 15 | 0,02705 | 0,03324 | 1,23× | 5 / 15 |
-| 100 | 7 | 29 | 0,05042 | 0,07684 | 1,52× | 5 / 29 |
-| 437 | 9 | 101 | 0,23907 | 0,40845 | 1,71× | 6 / 101 |
-| 1.000 | 10 | 136 | 0,74823 | 0,99110 | 1,33× | 8 / 136 |
-| 2.000 | 11 | 177 | 1,14653 | 1,99163 | 1,74× | 9 / 177 |
-| 5.000 | 13 | 319 | 2,09308 | 4,39942 | 2,10× | 10 / 319 |
-| 10.000 | 14 | 553 | 3,78210 | 8,21127 | 2,17× | 11 / 553 |
+| Input Size ($n$) | Tinggi Ideal | Tinggi Aktual ($h$) | Iteratif Python (ms) | Rekursif Python (ms) | Rasio R / I | Max Stack (Iter / Rek) | Status Batas Default Python (`1.000`) |
+| ---: | ---: | ---: | ---: | ---: | :---: | :---: | :---: |
+| 50 | 6 | 17 | 0,00881 | 0,01232 | 1,40× | 3 / 17 | Aman |
+| 100 | 7 | 31 | 0,01779 | 0,01872 | 1,05× | 3 / 31 | Aman |
+| 200 | 8 | 56 | 0,03669 | 0,04088 | 1,11× | 3 / 56 | Aman |
+| 437 | 9 | 122 | 0,08003 | 0,10363 | 1,29× | 3 / 122 | Aman |
+| 1.000 | 10 | 270 | 0,22864 | 0,31753 | 1,39× | 3 / 270 | Aman |
+| 2.000 | 11 | 500 | 0,32457 | 0,69248 | 2,13× | 3 / 500 | Aman |
+| 5.000 | 13 | 1.123 | 1,00899 | 2,03829 | 2,02× | 3 / 1.123 | **OVERFLOW (`RecursionError`)** |
+| 10.000 | 14 | 2.109 | 1,78447 | 3,74846 | 2,10× | 3 / 2.109 | **OVERFLOW (`RecursionError`)** |
 
-### 5.3 Tabel Hasil — Skenario Worst Case (Skewed BST, Rating Terurut Menurun 5.0 → 3.4)
+### 5.3 Skenario Worst Case — Skewed BST (Rating Terurut Menurun 5 → 1, Inorder)
 
-| Input Size ($n$) | Tinggi ($h$) | Iteratif Python (ms) | Rekursif Python (ms)* | Rasio R / I | Status Batas Default Python (`1.000`) | Status Browser JS (V8) |
-| ---: | ---: | ---: | ---: | :---: | :---: | :--- |
-| 1 | 1 | 0,00138 | 0,01563 | 11,34× | Aman | Aman |
-| 10 | 10 | 0,00821 | 0,00895 | 1,09× | Aman | Aman |
-| 50 | 50 | 0,01452 | 0,02510 | 1,73× | Aman | Aman |
-| 100 | 100 | 0,04476 | 0,03909 | 0,87× | Aman | Aman |
-| 200 | 200 | 0,10409 | 0,14841 | 1,43× | Aman | Aman |
-| 437 | 437 | 0,19115 | 0,51438 | 2,69× | Aman | Aman |
-| 1.000 | 1.000 | 0,44046 | 1,10397 | 2,51× | **OVERFLOW (`RecursionError`)** | Aman |
-| 2.000 | 2.000 | 1,03769 | 1,75095 | 1,69× | **OVERFLOW (`RecursionError`)** | Aman |
-| 5.000 | 5.000 | 2,44978 | 5,17223 | 2,11× | **OVERFLOW (`RecursionError`)** | Iter `0,0913 ms` vs Rek `0,2029 ms` (2,22×) |
-| 10.000 | 10.000 | 5,22641 | 10,74644 | 2,06× | **OVERFLOW (`RecursionError`)** | Iter `0,1512 ms` vs **Rek `Stack Overflow!`** |
+| Input Size ($n$) | Tinggi ($h$) | Iteratif Python (ms) | Rekursif Python (ms)* | Rasio R / I | Max Stack (Iter / Rek) | Status Batas Default Python (`1.000`) |
+| ---: | ---: | ---: | ---: | :---: | :---: | :---: |
+| 1 | 1 | 0,00034 | 0,00475 | 13,79× | 1 / 1 | Aman |
+| 10 | 10 | 0,00173 | 0,00268 | 1,55× | 10 / 10 | Aman |
+| 50 | 50 | 0,00717 | 0,00930 | 1,30× | 50 / 50 | Aman |
+| 100 | 100 | 0,01948 | 0,02019 | 1,04× | 100 / 100 | Aman |
+| 200 | 200 | 0,03264 | 0,05286 | 1,62× | 200 / 200 | Aman |
+| 437 | 437 | 0,06468 | 0,17695 | 2,74× | 437 / 437 | Aman |
+| 1.000 | 1.000 | 0,15345 | 0,39404 | 2,57× | 1.000 / 1.000 | **OVERFLOW (`RecursionError`)** |
+| 2.000 | 2.000 | 0,30761 | 0,85061 | 2,77× | 2.000 / 2.000 | **OVERFLOW (`RecursionError`)** |
+| 5.000 | 5.000 | 0,87111 | 2,03889 | 2,34× | 5.000 / 5.000 | **OVERFLOW (`RecursionError`)** |
+| 10.000 | 10.000 | 1,73511 | 3,95990 | 2,28× | 10.000 / 10.000 | **OVERFLOW (`RecursionError`)** |
 
-*\*Diukur pada Python setelah `sys.setrecursionlimit(25000)` dinaikkan secara manual agar kurva asimtotik tetap dapat divisualisasikan.*
+*\*Diukur pada Python setelah `sys.setrecursionlimit(25000)` dinaikkan secara manual agar kurva asimtotik penuh hingga $n = 10.000$ dapat diamati.*
 
 ![Grafik Running Time Inorder — Worst Case Skewed BST](benchmark/results/grafik_skewed_inorder.svg)
 
@@ -231,12 +202,12 @@ Seluruh hasil urutan output antara Iteratif dan Rekursif diverifikasi **100% ide
 
 | Skenario BST | Jenis Traversal | Iteratif Python (ms) | Rekursif Python (ms) | Rasio R / I | Max Stack (Iter / Rek) |
 | :--- | :--- | ---: | ---: | :---: | :---: |
-| **Balanced ($h = 14$)** | Inorder | 6,47683 | 7,88157 | 1,22× | 13 / 14 |
-| **Balanced ($h = 14$)** | Preorder | 7,55154 | 7,36343 | 0,98× | 13 / 14 |
-| **Balanced ($h = 14$)** | Postorder | 7,54930 | 6,73806 | 0,89× | 14 / 14 |
-| **Skewed ($h = 10.000$)** | Inorder | 5,22641 | 10,74644 | 2,06× | 10.000 / 10.000 |
-| **Skewed ($h = 10.000$)** | Preorder | 5,34854 | 15,03309 | 2,81× | 1 / 10.000 |
-| **Skewed ($h = 10.000$)** | Postorder | 6,67650 | 14,66270 | 2,20× | 10.000 / 10.000 |
+| **Balanced ($h = 14$)** | Inorder | 1,3921 | 1,8714 | 1,34× | 13 / 14 |
+| **Balanced ($h = 14$)** | Preorder | 1,3226 | 2,3482 | 1,77× | 13 / 14 |
+| **Balanced ($h = 14$)** | Postorder | 2,7906 | 2,1575 | 0,77× | 14 / 14 |
+| **Skewed ($h = 10.000$)** | Inorder | 1,7351 | 3,9599 | 2,28× | 10.000 / 10.000 |
+| **Skewed ($h = 10.000$)** | Preorder | 1,3569 | 4,3319 | 3,19× | 1 / 10.000 |
+| **Skewed ($h = 10.000$)** | Postorder | 2,2090 | 4,0028 | 1,81× | 10.000 / 10.000 |
 
 ![Grafik Perbandingan Tiga Jenis Traversal — Balanced BST](benchmark/results/grafik_semua_traversal.svg)
 
@@ -244,28 +215,26 @@ Seluruh hasil urutan output antara Iteratif dan Rekursif diverifikasi **100% ide
 
 ## 6. Analisis Perbandingan Kedua Algoritma
 
-Berdasarkan pembuktian matematis dan data eksperimen pada Section 5, diperoleh enam temuan analitis utama:
+1. **Konfirmasi Empiris Kelas Kompleksitas Waktu $\Theta(n)$:**
+   Pada seluruh grafik, *running time* iteratif maupun rekursif tumbuh secara linier mengikuti kenaikan $n$. Pada *Balanced BST* Inorder, kenaikan $n$ sebesar $10\times$ (dari `1.000` ke `10.000`) meningkatkan waktu iteratif dari `0,17 ms` ke `1,39 ms` dan rekursif dari `0,17 ms` ke `1,87 ms`, sesuai dengan kelas $O(n)$.
 
-1. **Kesamaan Kelas Kompleksitas Waktu ($\Theta(n)$) Terbukti Secara Empiris**
-   Pada ketiga grafik, kurva *running time* baik untuk algoritma iteratif maupun rekursif naik secara **linier** sebanding dengan bertambahnya ukuran input $n$. Sebagai contoh pada *Balanced BST* Inorder, ketika $n$ meningkat $10\times$ dari `1.000` menjadi `10.000`, waktu eksekusi iteratif meningkat dari `0,46 ms` ke `6,48 ms` dan rekursif dari `0,61 ms` ke `7,88 ms`, konsisten dengan kelas asimtotik $O(n)$.
+2. **Faktor Konstan & Overhead Pemanggilan Fungsi:**
+   Meskipun memiliki kelas asimtotik identik ($\Theta(n)$), **algoritma iteratif lebih cepat $1,3\times$ hingga $3,2\times$** pada mayoritas skenario karena menghindari biaya alokasi *activation frame* pada setiap pemanggilan fungsi rekursif.
 
-2. **Pengaruh Overhead Pemanggilan Fungsi (*Activation Frame*) terhadap Faktor Konstan**
-   Meskipun berada pada kelas asimtotik yang sama ($\Theta(n)$), secara praktik **algoritma iteratif lebih cepat $1,2\times$ hingga $2,8\times$** pada hampir seluruh pengujian (khususnya Inorder dan Preorder). Hal ini disebabkan setiap panggilan rekursif harus mengalokasikan *stack frame* baru (menyimpan *return address*, parameter, dan variabel lokal), sedangkan pendekatan iteratif hanya melakukan operasi `push`/`pop` ringan pada larik *heap* dalam satu perulangan `while`.
+3. **Nuansa pada Postorder Balanced BST:**
+   Pada *Balanced BST* ($h = 14$, $n = 10.000$), Postorder Rekursif (`2,16 ms`) sedikit lebih cepat dibanding Postorder Iteratif 1-stack (`2,79 ms`), karena saat pohon dangkal *overhead* rekursi sangat kecil sementara Postorder Iteratif 1-stack melakukan pengecekan `peek` dan pointer `last_visited` tambahan. Namun pada *Skewed BST* ($h = 10.000$), Postorder Iteratif kembali unggul **1,81× lebih cepat** (`2,21 ms` vs `4,00 ms`) sekaligus bebas *overflow*.
 
-3. **Nuansa Menarik pada Postorder Balanced BST**
-   Pada skenario *Balanced BST* Python ($n = 10.000$), Postorder Rekursif (`6,74 ms`) sedikit lebih cepat (~11%) dibanding Postorder Iteratif 1-stack (`7,55 ms`). Alasannya logis: ketika pohon dangkal ($h = 14$), biaya *overhead* rekursi kecil, sedangkan Postorder Iteratif 1-stack membutuhkan langkah tambahan `peek` serta pengecekan kondisi `last_visited != peek.right` untuk membedakan apakah cabang kanan sudah dikunjungi. Namun begitu pohon menjadi miring (*Skewed BST*, $h = 10.000$), Postorder Iteratif kembali jauh lebih unggul (`6,68 ms` vs `14,66 ms`, **2,20× lebih cepat**) sekaligus aman dari *overflow*.
+4. **Temuan Penting pada Urutan Asli `tourism_rating.csv` (Average Case):**
+   Karena `Place_Ratings` hanya memiliki 5 nilai diskrit (`1, 2, 3, 4, 5`) sedangkan `record_id` naik monoton `1..10.000`, penyisipan langsung sesuai urutan CSV membentuk 5 rantai panjang ke kanan sehingga tinggi pohon melonjak hingga **$h = 1.123$** pada $n = 5.000$ dan **$h = 2.109$** pada $n = 10.000$! Akibatnya:
+   - Algoritma **Rekursif** sudah mengalami **`RecursionError`** pada batas default Python (`1.000`) bahkan di skenario **Average Case** ($n \ge 5.000$)!
+   - Algoritma **Iteratif** hanya membutuhkan **`max_stack = 3`** untuk Inorder pada $n = 10.000$ dan berjalan **2,10× lebih cepat** (`1,78 ms` vs `3,75 ms`).
 
-4. **Temuan Spesifik Studi Kasus: Ketidakseimbangan Alami Dataset Pariwisata Indonesia**
-   Pada skenario *Average Case* (urutan asli dataset CSV), tinggi BST untuk 437 destinasi mencapai **$h = 101$** (jauh di atas tinggi ideal $h = 9$), dan untuk 10.000 entri mencapai **$h = 553$** (hampir $40\times$ tinggi ideal $h = 14$). Penyebabnya adalah distribusi *rating* pariwisata yang sangat terkonsentrasi di rentang `4.3 – 4.6` dengan `Place_Id` yang naik secara berurutan, sehingga membentuk rantai panjang ke kanan pada *rating* yang sama. Temuan ini membuktikan bahwa pada data pariwisata nyata, asumsi pohon selalu seimbang tidak berlaku tanpa mekanisme *self-balancing* (AVL / Red-Black Tree).
+5. **Ketahanan Memori pada Skenario Terburuk (Worst Case — Skewed BST):**
+   Ketika data dimasukkan terurut (`5 → 1`, $h = n$), algoritma **Rekursif** gagal akibat *Call Stack Overflow* mulai $n = 1.000$ di Python default dan di $n = 10.000$ pada browser JavaScript (V8), sementara **Iteratif** tetap berjalan stabil di semua ukuran dengan kecepatan hingga **3,19× lebih cepat** (Preorder: `1,36 ms` vs `4,33 ms`).
 
-5. **Perbedaan Kritis Ketahanan Memori pada Skenario Terburuk (*Worst Case — Skewed BST*)**
-   Jika sistem memuat data destinasi yang sudah terurut berdasarkan *rating* (misalnya halaman "Top Rated Destinations" dari `5.0 → 3.4`), BST standar terdegradasi menjadi *linked list* dengan tinggi $h = n$:
-   - **Algoritma Rekursif** gagal fatal dengan **`RecursionError`** pada Python mulai $n = 1.000$ (batas default) dan **`RangeError: Maximum call stack size exceeded`** pada browser JavaScript (V8) di $n = 10.000$.
-   - **Algoritma Iteratif** memanfaatkan memori *heap* sehingga tetap berjalan cepat dan stabil di $n = 10.000$ baik di Python (`5,23 ms`) maupun di browser (`0,1512 ms`) tanpa galat apa pun. Bahkan untuk Preorder Iteratif pada pohon miring ke kiri, ukuran maksimum *explicit stack* hanya **1 node** ($O(1)$) dibanding **10.000 frame** pada Rekursif!
-
-6. **Kesimpulan dan Rekomendasi Pemilihan Algoritma**
-   - **Gunakan Algoritma Iteratif (Explicit Stack)** sebagai pilihan utama pada aplikasi produksi dan sistem informasi pariwisata berskala besar atau dinamis, karena lebih cepat secara konstan, hemat *call stack*, dan kebal terhadap *Stack Overflow* pada kondisi *Worst Case*.
-   - **Gunakan Algoritma Rekursif** hanya jika keterbacaan kode menjadi prioritas utama **dan** tinggi pohon dijamin tetap logaritmik ($O(\log n)$) menggunakan struktur pohon seimbang otomatis seperti **AVL Tree** atau **Red-Black Tree**.
+6. **Rekomendasi Pemilihan Algoritma:**
+   - **Algoritma Iteratif (Explicit Stack)** adalah pilihan paling tepat dan aman untuk sistem pengolahan data rating pariwisata (`tourism_rating.csv`) yang memiliki banyak nilai rating duplikat dan skala besar.
+   - **Algoritma Rekursif** sebaiknya hanya dipakai bila struktur pohon dijamin seimbang otomatis (*AVL Tree* / *Red-Black Tree*) sehingga tinggi pohon selalu $O(\log n)$.
 
 ---
 
@@ -274,6 +243,6 @@ Berdasarkan pembuktian matematis dan data eksperimen pada Section 5, diperoleh e
 1. Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C. (2022). *Introduction to Algorithms* (4th ed.). MIT Press.
 2. Levitin, A. (2012). *Introduction to the Design and Analysis of Algorithms* (3rd ed.). Pearson Education.
 3. Sedgewick, R., & Wayne, K. (2011). *Algorithms* (4th ed.). Addison-Wesley Professional.
-4. Prasetia, A. (2021). *Indonesia Tourism Destination Dataset* (`tourism_with_id.csv`, `tourism_rating.csv`, `package_tourism.csv`, `user.csv`). Kaggle Datasets.
+4. Prasetia, A. (2021). *Indonesia Tourism Destination Dataset (`tourism_rating.csv`)*. Kaggle Datasets.
 5. Python Software Foundation. (2026). *`sys.getrecursionlimit` & `time.perf_counter_ns` — Python 3.11 Documentation*. https://docs.python.org/3/
 6. MDN Web Docs. (2026). *`Performance.now()` — Web APIs*. https://developer.mozilla.org/

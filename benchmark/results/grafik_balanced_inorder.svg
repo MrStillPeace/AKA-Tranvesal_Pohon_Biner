@@ -11,19 +11,19 @@
 </style>
 <rect class="bg" width="880" height="480" rx="12" />
 <text class="title" x="84" y="34">Perbandingan Running Time Inorder Traversal — Best Case (Balanced BST)</text>
-<text class="subtitle" x="84" y="54">Indonesia Tourism Dataset (n = 1 hingga 10.000) | Tinggi Pohon h = floor(log2 n) + 1 | Kompleksitas Waktu O(n)</text>
+<text class="subtitle" x="84" y="54">Dataset: tourism_rating.csv (n = 1 hingga 10.000) | Tinggi Pohon h = floor(log2 n) + 1 | O(n)</text>
 <line class="grid" x1="84" y1="408.0" x2="844" y2="408.0" />
 <text class="tick" x="74" y="412.0" text-anchor="end">0.00</text>
 <line class="grid" x1="84" y1="342.0" x2="844" y2="342.0" />
-<text class="tick" x="74" y="346.0" text-anchor="end">1.81</text>
+<text class="tick" x="74" y="346.0" text-anchor="end">0.43</text>
 <line class="grid" x1="84" y1="276.0" x2="844" y2="276.0" />
-<text class="tick" x="74" y="280.0" text-anchor="end">3.63</text>
+<text class="tick" x="74" y="280.0" text-anchor="end">0.86</text>
 <line class="grid" x1="84" y1="210.0" x2="844" y2="210.0" />
-<text class="tick" x="74" y="214.0" text-anchor="end">5.44</text>
+<text class="tick" x="74" y="214.0" text-anchor="end">1.29</text>
 <line class="grid" x1="84" y1="144.0" x2="844" y2="144.0" />
-<text class="tick" x="74" y="148.0" text-anchor="end">7.25</text>
+<text class="tick" x="74" y="148.0" text-anchor="end">1.72</text>
 <line class="grid" x1="84" y1="78.0" x2="844" y2="78.0" />
-<text class="tick" x="74" y="82.0" text-anchor="end">9.06</text>
+<text class="tick" x="74" y="82.0" text-anchor="end">2.15</text>
 <line class="grid" x1="84.0" y1="78" x2="84.0" y2="408" />
 <text class="tick" x="84.0" y="430" text-anchor="middle">0</text>
 <line class="grid" x1="236.0" y1="78" x2="236.0" y2="408" />
@@ -38,31 +38,31 @@
 <text class="tick" x="844.0" y="430" text-anchor="middle">10,000</text>
 <line class="axis" x1="84" y1="78" x2="84" y2="408" />
 <line class="axis" x1="84" y1="408" x2="844" y2="408" />
-<text class="axis-label" x="464.0" y="464" text-anchor="middle">Ukuran Masukan (n = jumlah node destinasi dalam BST)</text>
+<text class="axis-label" x="464.0" y="464" text-anchor="middle">Ukuran Masukan (n = jumlah baris rating tourism_rating.csv dalam BST)</text>
 <text class="axis-label" x="22" y="243.0" text-anchor="middle" transform="rotate(-90 22 243.0)">Running Time Rata-rata (ms)</text>
-<path d="M 84.08 407.95 L 84.76 407.69 L 85.52 407.68 L 87.80 406.88 L 91.60 406.19 L 99.20 404.18 L 117.21 400.11 L 160.00 391.25 L 236.00 365.60 L 464.00 305.83 L 844.00 172.19" fill="none" stroke="#0d5c63" stroke-width="2.6" />
-<circle cx="84.08" cy="407.95" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="84.76" cy="407.69" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="85.52" cy="407.68" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="87.80" cy="406.88" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="91.60" cy="406.19" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="99.20" cy="404.18" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="117.21" cy="400.11" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="160.00" cy="391.25" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="236.00" cy="365.60" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="464.00" cy="305.83" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
-<circle cx="844.00" cy="172.19" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
-<path d="M 84.08 407.90 L 84.76 407.68 L 85.52 407.42 L 87.80 406.60 L 91.60 405.24 L 99.20 403.12 L 117.21 402.54 L 160.00 385.62 L 236.00 355.61 L 464.00 273.31 L 844.00 121.04" fill="none" stroke="#d96b27" stroke-width="2.6" stroke-dasharray="6 4" />
-<polygon points="84.08,402.90 89.08,407.90 84.08,412.90 79.08,407.90" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="84.76,402.68 89.76,407.68 84.76,412.68 79.76,407.68" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="85.52,402.42 90.52,407.42 85.52,412.42 80.52,407.42" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="87.80,401.60 92.80,406.60 87.80,411.60 82.80,406.60" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="91.60,400.24 96.60,405.24 91.60,410.24 86.60,405.24" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="99.20,398.12 104.20,403.12 99.20,408.12 94.20,403.12" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="117.21,397.54 122.21,402.54 117.21,407.54 112.21,402.54" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="160.00,380.62 165.00,385.62 160.00,390.62 155.00,385.62" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="236.00,350.61 241.00,355.61 236.00,360.61 231.00,355.61" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
-<polygon points="464.00,268.31 469.00,273.31 464.00,278.31 459.00,273.31" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<path d="M 84.08 407.94 L 84.76 407.66 L 85.52 407.43 L 87.80 406.75 L 91.60 404.74 L 99.20 402.73 L 117.21 398.06 L 160.00 381.65 L 236.00 366.58 L 464.00 298.69 L 844.00 194.54" fill="none" stroke="#0d5c63" stroke-width="2.6" />
+<circle cx="84.08" cy="407.94" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="84.76" cy="407.66" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="85.52" cy="407.43" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="87.80" cy="406.75" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="91.60" cy="404.74" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="99.20" cy="402.73" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="117.21" cy="398.06" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="160.00" cy="381.65" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="236.00" cy="366.58" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="464.00" cy="298.69" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="844.00" cy="194.54" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<path d="M 84.08 407.88 L 84.76 407.54 L 85.52 407.29 L 87.80 406.46 L 91.60 404.92 L 99.20 402.38 L 117.21 396.93 L 160.00 381.17 L 236.00 336.25 L 464.00 259.36 L 844.00 121.04" fill="none" stroke="#d96b27" stroke-width="2.6" stroke-dasharray="6 4" />
+<polygon points="84.08,402.88 89.08,407.88 84.08,412.88 79.08,407.88" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="84.76,402.54 89.76,407.54 84.76,412.54 79.76,407.54" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="85.52,402.29 90.52,407.29 85.52,412.29 80.52,407.29" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="87.80,401.46 92.80,406.46 87.80,411.46 82.80,406.46" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="91.60,399.92 96.60,404.92 91.60,409.92 86.60,404.92" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="99.20,397.38 104.20,402.38 99.20,407.38 94.20,402.38" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="117.21,391.93 122.21,396.93 117.21,401.93 112.21,396.93" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="160.00,376.17 165.00,381.17 160.00,386.17 155.00,381.17" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="236.00,331.25 241.00,336.25 236.00,341.25 231.00,336.25" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="464.00,254.36 469.00,259.36 464.00,264.36 459.00,259.36" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
 <polygon points="844.00,116.04 849.00,121.04 844.00,126.04 839.00,121.04" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
 <rect x="100" y="92" width="310" height="66" rx="8" fill="#ffffff" fill-opacity="0.92" stroke="#dcd8ce" />
 <line x1="114" y1="110" x2="142" y2="110" stroke="#0d5c63" stroke-width="2.6" />

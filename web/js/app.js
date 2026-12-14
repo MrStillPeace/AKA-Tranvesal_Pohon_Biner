@@ -54,10 +54,9 @@
     vizTimer: null,
     vizMethod: "iterative",
     vizBst: null,
-    // Explorer base BST (437 destinasi asli dalam Balanced BST)
+    // Explorer base BST (437 Place_Id unik yang diagregasi murni dari tourism_rating.csv)
     explorerBst: null,
-    destinationById: new Map(),
-    packageById: new Map(),
+    placeById: new Map(),
   };
 
   // =========================================================================
@@ -479,35 +478,15 @@
   }
 
   // =========================================================================
-  // 3. TAB 2: EKSPLORASI & PENCARIAN RATING BST
+  // 3. TAB 2: EKSPLORASI & PENCARIAN RATING BST (MURNI tourism_rating.csv)
   // =========================================================================
   function initExplorer() {
-    for (const d of DATASET.destinations) {
-      state.destinationById.set(d.id, d);
-    }
-    for (const p of DATASET.packages) {
-      state.packageById.set(p.id, p);
+    for (const p of DATASET.places) {
+      state.placeById.set(p.placeId, p);
     }
 
-    // Isi dropdown kota & kategori
-    const citySel = document.getElementById("filter-city");
-    for (const city of DATASET.summary.cities) {
-      const opt = document.createElement("option");
-      opt.value = city;
-      opt.textContent = `${city} (${DATASET.summary.cityCounts[city]} destinasi)`;
-      citySel.appendChild(opt);
-    }
-
-    const catSel = document.getElementById("filter-category");
-    for (const cat of DATASET.summary.categories) {
-      const opt = document.createElement("option");
-      opt.value = cat;
-      opt.textContent = `${cat} (${DATASET.summary.categoryCounts[cat]})`;
-      catSel.appendChild(opt);
-    }
-
-    // Bangun Balanced BST untuk 437 destinasi asli
-    const recs = BST.getTourismRecords(DATASET.destinations.length, DATASET);
+    // Bangun Balanced BST untuk 437 Place_Id unik dari tourism_rating.csv
+    const recs = BST.getPlaceSummaryRecords(DATASET);
     state.explorerBst = BST.buildBSTForScenario(recs, "balanced");
 
     document.getElementById("rating-search-form").addEventListener("submit", (e) => {
@@ -516,32 +495,29 @@
     });
 
     document.getElementById("btn-show-all-dest").addEventListener("click", () => {
-      document.getElementById("search-min-rating").value = "3.4";
+      document.getElementById("search-min-rating").value = "1.0";
       document.getElementById("search-max-rating").value = "5.0";
-      document.getElementById("filter-city").value = "ALL";
-      document.getElementById("filter-category").value = "ALL";
+      document.getElementById("filter-min-reviews").value = "0";
       runExplorerQuery(true);
     });
 
-    // Native <dialog> detail modal
     const dialog = document.getElementById("dest-dialog");
     document.getElementById("dialog-close").addEventListener("click", () => dialog.close());
     dialog.addEventListener("click", (e) => {
       if (e.target === dialog) dialog.close();
     });
 
-    // Tampilkan pencarian awal (rating tinggi 4.7 - 5.0)
+    // Tampilkan pencarian awal (rata-rata rating tertinggi 3.5 - 5.0)
     runExplorerQuery(false);
   }
 
   function runExplorerQuery(showFullTraversal) {
-    const minR = parseFloat(document.getElementById("search-min-rating").value) || 3.4;
+    const minR = parseFloat(document.getElementById("search-min-rating").value) || 1.0;
     const maxR = parseFloat(document.getElementById("search-max-rating").value) || 5.0;
     const lowR = Math.min(minR, maxR);
     const highR = Math.max(minR, maxR);
+    const minReviews = parseInt(document.getElementById("filter-min-reviews").value, 10) || 0;
 
-    const city = document.getElementById("filter-city").value;
-    const category = document.getElementById("filter-category").value;
     const travChoice = document.getElementById("explorer-traversal").value;
     const method = document.getElementById("explorer-method").value;
 
@@ -552,8 +528,7 @@
     let modeLabel = "";
 
     const t0 = performance.now();
-    if (!showFullTraversal && (lowR > 3.4 || highR < 5.0)) {
-      // Gunakan BST Range Pruning Search (Iteratif atau Rekursif)
+    if (!showFullTraversal && (lowR > DATASET.summary.minAvgRating || highR < DATASET.summary.maxAvgRating)) {
       const res =
         method === "iterative"
           ? state.explorerBst.searchRatingRangeIterative(lowR, highR)
@@ -573,13 +548,7 @@
     }
     elapsedMs = performance.now() - t0;
 
-    // Terapkan filter kota & kategori
-    const filtered = items.filter((d) => {
-      if (city !== "ALL" && d.city !== city) return false;
-      if (category !== "ALL" && d.category !== category) return false;
-      return true;
-    });
-
+    const filtered = items.filter((d) => (d.reviewCount || 0) >= minReviews);
     const savedPct = Math.max(0, Math.round((1 - nodesVisited / totalNodes) * 1000) / 10);
 
     document.getElementById("pruning-metrics").innerHTML = `
@@ -596,16 +565,16 @@
         <strong>${savedPct.toFixed(1)}% cabang dipangkas</strong>
       </div>
       <div class="prune-card">
-        <span>Destinasi Cocok • Waktu</span>
-        <strong>${filtered.length} tempat • ${fmtMsShort(elapsedMs)}</strong>
+        <span>Place_Id Cocok • Waktu</span>
+        <strong>${filtered.length} destinasi • ${fmtMsShort(elapsedMs)}</strong>
       </div>
     `;
 
-    document.getElementById("dest-count-badge").textContent = `${filtered.length} Destinasi`;
+    document.getElementById("dest-count-badge").textContent = `${filtered.length} Place_Id`;
 
     const tbody = document.getElementById("destinations-tbody");
     if (filtered.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="8" class="empty-cell">Tidak ada destinasi yang sesuai dengan rentang rating dan filter tersebut.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="8" class="empty-cell">Tidak ada Place_Id yang sesuai dengan rentang rata-rata rating tersebut.</td></tr>';
       return;
     }
 
@@ -614,12 +583,12 @@
         (d, idx) => `
       <tr>
         <th scope="row">#${idx + 1}</th>
-        <td><strong>${escapeHtml(d.name)}</strong></td>
-        <td><span class="rating-badge">★ ${d.rating.toFixed(1)}</span></td>
-        <td>${escapeHtml(d.city)}</td>
-        <td>${escapeHtml(d.category)}</td>
-        <td class="mono">${fmtRupiah(d.price)}</td>
-        <td class="mono">${d.reviewCount || 0} ulasan</td>
+        <td><strong>${escapeHtml(d.name)}</strong> <span class="mono" style="color:var(--text-soft);">(ID ${d.placeId})</span></td>
+        <td><span class="rating-badge">★ ${d.rating.toFixed(2)}</span></td>
+        <td class="mono">${d.reviewCount} ulasan</td>
+        <td class="mono">★ ${d.minRating}</td>
+        <td class="mono">★ ${d.maxRating}</td>
+        <td class="mono">${d.starCounts ? d.starCounts[4] : 0}× ★5</td>
         <td>
           <button type="button" class="btn btn-sm btn-outline btn-detail" data-place-id="${d.placeId}">
             Detail
@@ -632,64 +601,65 @@
 
     tbody.querySelectorAll(".btn-detail").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const dest = state.destinationById.get(Number(btn.dataset.placeId));
-        if (dest) openDestinationModal(dest);
+        const place = state.placeById.get(Number(btn.dataset.placeId));
+        if (place) openPlaceModal(place);
       });
     });
   }
 
-  function openDestinationModal(d) {
+  function openPlaceModal(p) {
     const dialog = document.getElementById("dest-dialog");
-    document.getElementById("dialog-category").textContent = `${d.category} • ${d.city}`;
-    document.getElementById("dialog-title").textContent = d.name;
+    document.getElementById("dialog-category").textContent = "Sumber: tourism_rating.csv";
+    document.getElementById("dialog-title").textContent = `${p.name} (Place_Id: ${p.placeId})`;
 
-    const pkgHtml =
-      d.packageIds && d.packageIds.length > 0
-        ? d.packageIds
-            .map((pid) => {
-              const pkg = state.packageById.get(pid);
-              const places = pkg ? pkg.places.join(" → ") : "";
-              return `<span class="badge-pill-soft" title="${escapeHtml(places)}">Paket #${pid} (${d.city})</span>`;
-            })
-            .join("")
-        : '<span class="field-hint">Belum tergabung dalam paket wisata di package_tourism.csv.</span>';
+    const total = Math.max(1, p.reviewCount);
+    const barsHtml = [5, 4, 3, 2, 1]
+      .map((star) => {
+        const cnt = p.starCounts[star - 1] || 0;
+        const pct = Math.round((cnt / total) * 100);
+        return `
+          <div style="display:grid;grid-template-columns:46px 1fr 70px;gap:0.5rem;align-items:center;font-size:0.82rem;">
+            <span class="mono">★ ${star}</span>
+            <div style="background:var(--border);border-radius:999px;height:10px;overflow:hidden;">
+              <div style="background:var(--primary);width:${pct}%;height:100%;"></div>
+            </div>
+            <span class="mono" style="text-align:end;">${cnt} (${pct}%)</span>
+          </div>
+        `;
+      })
+      .join("");
+
+    const sampleHtml = p.sampleRatings
+      .map(
+        ([uid, rating]) =>
+          `<span class="badge-pill-soft">User #${uid} → ★${rating}</span>`
+      )
+      .join("");
 
     document.getElementById("dialog-body").innerHTML = `
       <div class="detail-meta-grid">
         <div class="detail-meta-item">
-          <span>Rating Destinasi (Kunci BST)</span>
-          <strong>★ ${d.rating.toFixed(1)} / 5.0</strong>
+          <span>Rata-rata Rating (Kunci BST)</span>
+          <strong>★ ${p.avgRating.toFixed(2)} / 5.00</strong>
         </div>
         <div class="detail-meta-item">
-          <span>Rata-rata Rating User</span>
-          <strong>★ ${d.avgUserRating.toFixed(2)} (${d.reviewCount} ulasan)</strong>
+          <span>Total Ulasan</span>
+          <strong>${p.reviewCount} baris rating</strong>
         </div>
         <div class="detail-meta-item">
-          <span>Harga Tiket Masuk</span>
-          <strong>${fmtRupiah(d.price)}</strong>
-        </div>
-        <div class="detail-meta-item">
-          <span>Estimasi Waktu Kunjung</span>
-          <strong>${d.timeMinutes ? `${d.timeMinutes} menit` : "Fleksibel"}</strong>
-        </div>
-        <div class="detail-meta-item">
-          <span>Rata-rata Usia Wisatawan</span>
-          <strong>${d.avgVisitorAge ? `${d.avgVisitorAge} tahun` : "—"}</strong>
-        </div>
-        <div class="detail-meta-item">
-          <span>Asal Wisatawan Terbanyak</span>
-          <strong>${escapeHtml(d.topVisitorOrigin || "—")}</strong>
+          <span>Rentang Rating</span>
+          <strong>★ ${p.minRating} – ★ ${p.maxRating}</strong>
         </div>
       </div>
 
       <div>
-        <strong>Deskripsi Destinasi:</strong>
-        <p style="margin: 0.35rem 0 0; color: var(--text-muted);">${escapeHtml(d.description)}</p>
+        <strong>Distribusi Rating (tourism_rating.csv):</strong>
+        <div style="display:flex;flex-direction:column;gap:0.35rem;margin-block-start:0.5rem;">${barsHtml}</div>
       </div>
 
       <div>
-        <strong>Tergabung dalam Paket Wisata (package_tourism.csv):</strong>
-        <div class="pkg-list" style="margin-block-start: 0.45rem;">${pkgHtml}</div>
+        <strong>Sampel Catatan Rating Pengguna:</strong>
+        <div class="pkg-list" style="margin-block-start:0.45rem;">${sampleHtml}</div>
       </div>
     `;
 
@@ -735,18 +705,16 @@
 
     state.vizMethod = method;
 
-    // Pilih n destinasi wisata populer dengan variasi rating yang menarik
-    const step = Math.max(1, Math.floor(DATASET.destinations.length / n));
+    // Pilih n Place_Id dengan variasi rata-rata rating murni dari tourism_rating.csv
+    const step = Math.max(1, Math.floor(DATASET.places.length / n));
     const sampleRecs = [];
     for (let i = 0; i < n; i++) {
-      const d = DATASET.destinations[(i * step) % DATASET.destinations.length];
+      const p = DATASET.places[(i * step) % DATASET.places.length];
       sampleRecs.push({
-        recordId: d.id,
-        placeId: d.id,
-        name: d.name,
-        city: d.city,
-        category: d.category,
-        rating: d.rating,
+        recordId: p.placeId,
+        placeId: p.placeId,
+        name: p.name,
+        rating: p.avgRating,
       });
     }
 
@@ -805,8 +773,8 @@
     } else {
       outputList.innerHTML = step.visitedIds
         .map((id, idx) => {
-          const d = state.destinationById.get(id);
-          return `<li>${idx + 1}. #${id} (★${d ? d.rating.toFixed(1) : "?"})</li>`;
+          const p = state.placeById.get(id);
+          return `<li>${idx + 1}. #${id} (★${p ? p.avgRating.toFixed(2) : "?"})</li>`;
         })
         .join("");
     }
@@ -844,11 +812,11 @@
   // BOOTSTRAP APLIKASI
   // =========================================================================
   function init() {
-    // Isi ringkasan header dari dataset aktual
-    document.getElementById("stat-destinations").textContent = DATASET.summary.destinationCount.toLocaleString("id-ID");
+    // Isi ringkasan header murni dari tourism_rating.csv
     document.getElementById("stat-ratings").textContent = DATASET.summary.ratingRecordCount.toLocaleString("id-ID");
-    document.getElementById("stat-packages").textContent = DATASET.summary.packageCount.toLocaleString("id-ID");
-    document.getElementById("stat-users").textContent = DATASET.summary.userCount.toLocaleString("id-ID");
+    document.getElementById("stat-places").textContent = DATASET.summary.uniquePlaceCount.toLocaleString("id-ID");
+    document.getElementById("stat-users").textContent = DATASET.summary.uniqueUserCount.toLocaleString("id-ID");
+    document.getElementById("stat-scale").textContent = `${DATASET.summary.minRawRating} – ${DATASET.summary.maxRawRating}`;
 
     initTabs();
     initBenchmarkControls();
