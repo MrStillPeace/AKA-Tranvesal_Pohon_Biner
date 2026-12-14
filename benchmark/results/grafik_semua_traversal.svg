@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 480" width="880" height="480" role="img" aria-label="Perbandingan Tiga Jenis Traversal (Preorder, Inorder, Postorder) — Balanced BST">
+<style>
+  .bg { fill: #fbfaf7; }
+  .grid { stroke: #e2dfd7; stroke-width: 1; }
+  .axis { stroke: #3d4852; stroke-width: 1.5; }
+  .title { font: 700 18px 'Segoe UI', system-ui, sans-serif; fill: #142228; }
+  .subtitle { font: 400 12.5px 'Segoe UI', system-ui, sans-serif; fill: #51616b; }
+  .tick { font: 400 11.5px 'Segoe UI', system-ui, sans-serif; fill: #4a5963; }
+  .axis-label { font: 600 12.5px 'Segoe UI', system-ui, sans-serif; fill: #24333d; }
+  .legend { font: 600 12px 'Segoe UI', system-ui, sans-serif; fill: #1d2b33; }
+</style>
+<rect class="bg" width="880" height="480" rx="12" />
+<text class="title" x="84" y="34">Perbandingan Tiga Jenis Traversal (Preorder, Inorder, Postorder) — Balanced BST</text>
+<text class="subtitle" x="84" y="54">Seluruh varian traversal iteratif dan rekursif menunjukkan pertumbuhan linear O(n)</text>
+<line class="grid" x1="84" y1="408.0" x2="844" y2="408.0" />
+<text class="tick" x="74" y="412.0" text-anchor="end">0.00</text>
+<line class="grid" x1="84" y1="342.0" x2="844" y2="342.0" />
+<text class="tick" x="74" y="346.0" text-anchor="end">1.81</text>
+<line class="grid" x1="84" y1="276.0" x2="844" y2="276.0" />
+<text class="tick" x="74" y="280.0" text-anchor="end">3.63</text>
+<line class="grid" x1="84" y1="210.0" x2="844" y2="210.0" />
+<text class="tick" x="74" y="214.0" text-anchor="end">5.44</text>
+<line class="grid" x1="84" y1="144.0" x2="844" y2="144.0" />
+<text class="tick" x="74" y="148.0" text-anchor="end">7.25</text>
+<line class="grid" x1="84" y1="78.0" x2="844" y2="78.0" />
+<text class="tick" x="74" y="82.0" text-anchor="end">9.06</text>
+<line class="grid" x1="84.0" y1="78" x2="84.0" y2="408" />
+<text class="tick" x="84.0" y="430" text-anchor="middle">0</text>
+<line class="grid" x1="236.0" y1="78" x2="236.0" y2="408" />
+<text class="tick" x="236.0" y="430" text-anchor="middle">2,000</text>
+<line class="grid" x1="388.0" y1="78" x2="388.0" y2="408" />
+<text class="tick" x="388.0" y="430" text-anchor="middle">4,000</text>
+<line class="grid" x1="540.0" y1="78" x2="540.0" y2="408" />
+<text class="tick" x="540.0" y="430" text-anchor="middle">6,000</text>
+<line class="grid" x1="692.0" y1="78" x2="692.0" y2="408" />
+<text class="tick" x="692.0" y="430" text-anchor="middle">8,000</text>
+<line class="grid" x1="844.0" y1="78" x2="844.0" y2="408" />
+<text class="tick" x="844.0" y="430" text-anchor="middle">10,000</text>
+<line class="axis" x1="84" y1="78" x2="84" y2="408" />
+<line class="axis" x1="84" y1="408" x2="844" y2="408" />
+<text class="axis-label" x="464.0" y="464" text-anchor="middle">Ukuran Masukan (n = jumlah node destinasi dalam BST)</text>
+<text class="axis-label" x="22" y="243.0" text-anchor="middle" transform="rotate(-90 22 243.0)">Running Time Rata-rata (ms)</text>
+<path d="M 84.08 407.95 L 84.76 407.69 L 85.52 407.68 L 87.80 406.88 L 91.60 406.19 L 99.20 404.18 L 117.21 400.11 L 160.00 391.25 L 236.00 365.60 L 464.00 305.83 L 844.00 172.19" fill="none" stroke="#0d5c63" stroke-width="2.6" />
+<circle cx="84.08" cy="407.95" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="84.76" cy="407.69" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="85.52" cy="407.68" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="87.80" cy="406.88" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="91.60" cy="406.19" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="99.20" cy="404.18" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="117.21" cy="400.11" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="160.00" cy="391.25" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="236.00" cy="365.60" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="464.00" cy="305.83" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="844.00" cy="172.19" r="4.2" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.4" />
+<path d="M 84.08 407.90 L 84.76 407.68 L 85.52 407.42 L 87.80 406.60 L 91.60 405.24 L 99.20 403.12 L 117.21 402.54 L 160.00 385.62 L 236.00 355.61 L 464.00 273.31 L 844.00 121.04" fill="none" stroke="#0d5c63" stroke-width="2.6" stroke-dasharray="5 4" />
+<polygon points="84.08,402.90 89.08,407.90 84.08,412.90 79.08,407.90" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="84.76,402.68 89.76,407.68 84.76,412.68 79.76,407.68" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="85.52,402.42 90.52,407.42 85.52,412.42 80.52,407.42" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="87.80,401.60 92.80,406.60 87.80,411.60 82.80,406.60" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="91.60,400.24 96.60,405.24 91.60,410.24 86.60,405.24" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="99.20,398.12 104.20,403.12 99.20,408.12 94.20,403.12" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="117.21,397.54 122.21,402.54 117.21,407.54 112.21,402.54" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="160.00,380.62 165.00,385.62 160.00,390.62 155.00,385.62" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="236.00,350.61 241.00,355.61 236.00,360.61 231.00,355.61" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="464.00,268.31 469.00,273.31 464.00,278.31 459.00,273.31" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="844.00,116.04 849.00,121.04 844.00,126.04 839.00,121.04" fill="#0d5c63" stroke="#fbfaf7" stroke-width="1.3" />
+<path d="M 84.08 407.97 L 84.76 407.78 L 85.52 407.57 L 87.80 406.77 L 91.60 406.02 L 99.20 404.33 L 117.21 402.99 L 160.00 388.42 L 236.00 377.78 L 464.00 303.82 L 844.00 133.06" fill="none" stroke="#2b7a4b" stroke-width="2.6" />
+<circle cx="84.08" cy="407.97" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="84.76" cy="407.78" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="85.52" cy="407.57" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="87.80" cy="406.77" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="91.60" cy="406.02" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="99.20" cy="404.33" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="117.21" cy="402.99" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="160.00" cy="388.42" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="236.00" cy="377.78" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="464.00" cy="303.82" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="844.00" cy="133.06" r="4.2" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.4" />
+<path d="M 84.08 407.91 L 84.76 407.65 L 85.52 407.73 L 87.80 406.78 L 91.60 405.51 L 99.20 403.41 L 117.21 397.29 L 160.00 384.51 L 236.00 347.30 L 464.00 253.53 L 844.00 139.91" fill="none" stroke="#2b7a4b" stroke-width="2.6" stroke-dasharray="5 4" />
+<polygon points="84.08,402.91 89.08,407.91 84.08,412.91 79.08,407.91" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="84.76,402.65 89.76,407.65 84.76,412.65 79.76,407.65" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="85.52,402.73 90.52,407.73 85.52,412.73 80.52,407.73" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="87.80,401.78 92.80,406.78 87.80,411.78 82.80,406.78" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="91.60,400.51 96.60,405.51 91.60,410.51 86.60,405.51" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="99.20,398.41 104.20,403.41 99.20,408.41 94.20,403.41" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="117.21,392.29 122.21,397.29 117.21,402.29 112.21,397.29" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="160.00,379.51 165.00,384.51 160.00,389.51 155.00,384.51" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="236.00,342.30 241.00,347.30 236.00,352.30 231.00,347.30" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="464.00,248.53 469.00,253.53 464.00,258.53 459.00,253.53" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="844.00,134.91 849.00,139.91 844.00,144.91 839.00,139.91" fill="#2b7a4b" stroke="#fbfaf7" stroke-width="1.3" />
+<path d="M 84.08 407.95 L 84.76 407.70 L 85.52 407.31 L 87.80 406.55 L 91.60 405.64 L 99.20 402.85 L 117.21 394.43 L 160.00 376.27 L 236.00 348.77 L 464.00 204.06 L 844.00 133.14" fill="none" stroke="#d96b27" stroke-width="2.6" />
+<circle cx="84.08" cy="407.95" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="84.76" cy="407.70" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="85.52" cy="407.31" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="87.80" cy="406.55" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="91.60" cy="405.64" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="99.20" cy="402.85" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="117.21" cy="394.43" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="160.00" cy="376.27" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="236.00" cy="348.77" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="464.00" cy="204.06" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
+<circle cx="844.00" cy="133.14" r="4.2" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.4" />
+<path d="M 84.08 407.90 L 84.76 407.68 L 85.52 407.39 L 87.80 406.77 L 91.60 406.04 L 99.20 403.46 L 117.21 397.84 L 160.00 382.85 L 236.00 362.47 L 464.00 247.61 L 844.00 162.68" fill="none" stroke="#d96b27" stroke-width="2.6" stroke-dasharray="5 4" />
+<polygon points="84.08,402.90 89.08,407.90 84.08,412.90 79.08,407.90" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="84.76,402.68 89.76,407.68 84.76,412.68 79.76,407.68" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="85.52,402.39 90.52,407.39 85.52,412.39 80.52,407.39" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="87.80,401.77 92.80,406.77 87.80,411.77 82.80,406.77" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="91.60,401.04 96.60,406.04 91.60,411.04 86.60,406.04" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="99.20,398.46 104.20,403.46 99.20,408.46 94.20,403.46" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="117.21,392.84 122.21,397.84 117.21,402.84 112.21,397.84" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="160.00,377.85 165.00,382.85 160.00,387.85 155.00,382.85" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="236.00,357.47 241.00,362.47 236.00,367.47 231.00,362.47" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="464.00,242.61 469.00,247.61 464.00,252.61 459.00,247.61" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<polygon points="844.00,157.68 849.00,162.68 844.00,167.68 839.00,162.68" fill="#d96b27" stroke="#fbfaf7" stroke-width="1.3" />
+<rect x="100" y="92" width="310" height="162" rx="8" fill="#ffffff" fill-opacity="0.92" stroke="#dcd8ce" />
+<line x1="114" y1="110" x2="142" y2="110" stroke="#0d5c63" stroke-width="2.6" />
+<circle cx="128" cy="110" r="4" fill="#0d5c63" />
+<text class="legend" x="152" y="114">Inorder Iteratif</text>
+<line x1="114" y1="134" x2="142" y2="134" stroke="#0d5c63" stroke-width="2.6" stroke-dasharray="5 4" />
+<polygon points="128,129 133,134 128,139 123,134" fill="#0d5c63" />
+<text class="legend" x="152" y="138">Inorder Rekursif</text>
+<line x1="114" y1="158" x2="142" y2="158" stroke="#2b7a4b" stroke-width="2.6" />
+<circle cx="128" cy="158" r="4" fill="#2b7a4b" />
+<text class="legend" x="152" y="162">Preorder Iteratif</text>
+<line x1="114" y1="182" x2="142" y2="182" stroke="#2b7a4b" stroke-width="2.6" stroke-dasharray="5 4" />
+<polygon points="128,177 133,182 128,187 123,182" fill="#2b7a4b" />
+<text class="legend" x="152" y="186">Preorder Rekursif</text>
+<line x1="114" y1="206" x2="142" y2="206" stroke="#d96b27" stroke-width="2.6" />
+<circle cx="128" cy="206" r="4" fill="#d96b27" />
+<text class="legend" x="152" y="210">Postorder Iteratif</text>
+<line x1="114" y1="230" x2="142" y2="230" stroke="#d96b27" stroke-width="2.6" stroke-dasharray="5 4" />
+<polygon points="128,225 133,230 128,235 123,230" fill="#d96b27" />
+<text class="legend" x="152" y="234">Postorder Rekursif</text>
+</svg>

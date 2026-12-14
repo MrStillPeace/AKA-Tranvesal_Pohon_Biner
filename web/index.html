@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BST Traversal Pariwisata Indonesia — Analisis Kompleksitas Algoritma</title>
+  <meta name="description" content="Aplikasi analisis perbandingan algoritma Traversal Binary Search Tree (Preorder, Inorder, Postorder) Iteratif vs Rekursif berbasis rating pada Indonesia Tourism Destination Dataset.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <!-- ======================== HEADER UTAMA ======================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="eyebrow">
+          <span class="badge-pill">Tugas Besar Analisis Kompleksitas Algoritma</span>
+          <span class="badge-outline">Kompleksitas O(n)</span>
+        </div>
+        <h1>Traversal Pohon Biner (BST) Destinasi Pariwisata Indonesia</h1>
+        <p class="subtitle">
+          Penyusunan data destinasi wisata ke dalam <strong>Binary Search Tree (BST)</strong> berdasarkan <em>rating</em>
+          serta perbandingan empiris efisiensi algoritma <strong>Iteratif vs Rekursif</strong>
+          (<em>Preorder, Inorder, Postorder</em>).
+        </p>
+      </div>
+
+      <aside class="dataset-summary" aria-label="Ringkasan Dataset Pariwisata Indonesia">
+        <div class="stat-chip">
+          <span class="stat-value" id="stat-destinations">437</span>
+          <span class="stat-label">Destinasi Unik</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-value" id="stat-ratings">10.000</span>
+          <span class="stat-label">Data Rating</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-value" id="stat-packages">100</span>
+          <span class="stat-label">Paket Wisata</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-value" id="stat-users">300</span>
+          <span class="stat-label">Wisatawan</span>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- ======================== KONTEN UTAMA ======================== -->
+  <main id="main-content" class="container main-shell">
+    <!-- Tab Navigation (Accessible Tablist) -->
+    <div class="tabs-shell">
+      <div class="tablist" role="tablist" aria-label="Modul Aplikasi BST Pariwisata">
+        <button type="button" role="tab" id="tab-benchmark" aria-selected="true" tabindex="0" data-panel="panel-benchmark">
+          <span class="tab-icon" aria-hidden="true">📊</span>
+          <span>Benchmark &amp; Grafik</span>
+        </button>
+        <button type="button" role="tab" id="tab-explorer" aria-selected="false" tabindex="-1" data-panel="panel-explorer">
+          <span class="tab-icon" aria-hidden="true">🏝️</span>
+          <span>Eksplorasi &amp; Cari Rating BST</span>
+        </button>
+        <button type="button" role="tab" id="tab-visualizer" aria-selected="false" tabindex="-1" data-panel="panel-visualizer">
+          <span class="tab-icon" aria-hidden="true">🌳</span>
+          <span>Visualisasi Pohon &amp; Animasi</span>
+        </button>
+        <button type="button" role="tab" id="tab-analysis" aria-selected="false" tabindex="-1" data-panel="panel-analysis">
+          <span class="tab-icon" aria-hidden="true">📘</span>
+          <span>Pseudocode &amp; Analisis</span>
+        </button>
+      </div>
+
+      <!-- ==================== TAB 1: BENCHMARK & GRAFIK ==================== -->
+      <section role="tabpanel" id="panel-benchmark" aria-labelledby="tab-benchmark">
+        <div class="panel-inner">
+          <div class="benchmark-layout">
+            <!-- Panel Kontrol -->
+            <section class="card control-card" aria-labelledby="control-heading">
+              <div class="card-header">
+                <h2 id="control-heading">Konfigurasi Pengujian</h2>
+                <p class="card-desc">Pilih algoritma, jenis traversal, skenario BST, dan ukuran masukan <code>n</code>.</p>
+              </div>
+
+              <form id="benchmark-form" aria-labelledby="control-heading" novalidate>
+                <!-- Pilihan Algoritma (Feature 2) -->
+                <fieldset class="control-group">
+                  <legend>1. Pilih Pendekatan Algoritma</legend>
+                  <div class="radio-grid cols-3">
+                    <div class="radio-pill">
+                      <input type="radio" id="mode-both" name="algoMode" value="both" class="visually-hidden" checked>
+                      <label for="mode-both">Keduanya</label>
+                    </div>
+                    <div class="radio-pill">
+                      <input type="radio" id="mode-iter" name="algoMode" value="iterative" class="visually-hidden">
+                      <label for="mode-iter">Iteratif</label>
+                    </div>
+                    <div class="radio-pill">
+                      <input type="radio" id="mode-rec" name="algoMode" value="recursive" class="visually-hidden">
+                      <label for="mode-rec">Rekursif</label>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <!-- Pilihan Jenis Traversal -->
+                <fieldset class="control-group">
+                  <legend>2. Jenis Traversal Pohon Biner — O(n)</legend>
+                  <div class="radio-grid cols-3">
+                    <div class="radio-pill">
+                      <input type="radio" id="trav-inorder" name="traversalType" value="inorder" class="visually-hidden" checked>
+                      <label for="trav-inorder">Inorder</label>
+                    </div>
+                    <div class="radio-pill">
+                      <input type="radio" id="trav-preorder" name="traversalType" value="preorder" class="visually-hidden">
+                      <label for="trav-preorder">Preorder</label>
+                    </div>
+                    <div class="radio-pill">
+                      <input type="radio" id="trav-postorder" name="traversalType" value="postorder" class="visually-hidden">
+                      <label for="trav-postorder">Postorder</label>
+                    </div>
+                  </div>
+                  <p class="field-hint" id="traversal-desc">
+                    <strong>Inorder (L→Root→R):</strong> Menghasilkan daftar destinasi terurut berdasarkan rating terendah hingga tertinggi.
+                  </p>
+                </fieldset>
+
+                <!-- Skenario Struktur BST (Best / Average / Worst Case) -->
+                <fieldset class="control-group">
+                  <legend>3. Skenario Struktur BST (Best vs Worst Case)</legend>
+                  <div class="radio-stack">
+                    <div class="radio-card">
+                      <input type="radio" id="scen-balanced" name="scenario" value="balanced" class="visually-hidden" checked>
+                      <label for="scen-balanced">
+                        <span class="rc-title">Best Case — Balanced BST</span>
+                        <span class="rc-sub">Tinggi h = ⌊log₂ n⌋ + 1 • Ruang stack O(log n)</span>
+                      </label>
+                    </div>
+                    <div class="radio-card">
+                      <input type="radio" id="scen-dataset" name="scenario" value="dataset" class="visually-hidden">
+                      <label for="scen-dataset">
+                        <span class="rc-title">Average Case — Urutan Asli Dataset</span>
+                        <span class="rc-sub">Penyisipan sesuai urutan Indonesia Tourism CSV</span>
+                      </label>
+                    </div>
+                    <div class="radio-card">
+                      <input type="radio" id="scen-skewed" name="scenario" value="skewed" class="visually-hidden">
+                      <label for="scen-skewed">
+                        <span class="rc-title">Worst Case — Skewed BST (Miring)</span>
+                        <span class="rc-sub">Tinggi h = n • Ruang stack O(n) • Risiko Stack Overflow</span>
+                      </label>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <!-- Input Size Tunggal (Feature 3) -->
+                <div class="control-group">
+                  <label class="field-label" for="input-size">4. Ukuran Masukan Tunggal (Input Size <em>n</em>)</label>
+                  <div class="input-row">
+                    <input
+                      type="text"
+                      id="input-size"
+                      name="inputSize"
+                      inputmode="numeric"
+                      pattern="[0-9]+"
+                      value="1000"
+                      aria-describedby="input-size-hint"
+                      required
+                    >
+                    <button type="submit" id="btn-run-single" class="btn btn-primary">
+                      Uji Ukuran Ini
+                    </button>
+                  </div>
+                  <span id="input-size-hint" class="field-hint">
+                    Rentang 1–20.000 node (n ≤ 437: destinasi unik asli; n ≤ 10.000: diperluas dengan data rating asli).
+                  </span>
+                  <div class="preset-chips" aria-label="Pilihan cepat ukuran input">
+                    <button type="button" class="chip-btn" data-size="10">10</button>
+                    <button type="button" class="chip-btn" data-size="50">50</button>
+                    <button type="button" class="chip-btn" data-size="100">100</button>
+                    <button type="button" class="chip-btn" data-size="437">437</button>
+                    <button type="button" class="chip-btn" data-size="1000">1.000</button>
+                    <button type="button" class="chip-btn" data-size="5000">5.000</button>
+                    <button type="button" class="chip-btn" data-size="10000">10.000</button>
+                  </div>
+                </div>
+
+                <!-- Seri Multi-Ukuran -->
+                <div class="control-group">
+                  <label class="field-label" for="batch-sizes">5. Seri Multi-Ukuran Masukan (dipisah koma)</label>
+                  <input
+                    type="text"
+                    id="batch-sizes"
+                    name="batchSizes"
+                    value="1, 10, 20, 50, 100, 200, 437, 1000, 2500, 5000, 10000"
+                    autocorrect="off"
+                    spellcheck="false"
+                    aria-describedby="batch-hint"
+                  >
+                  <span id="batch-hint" class="field-hint">
+                    Menguji seluruh ukuran secara berurutan untuk membentuk kurva perbandingan running time.
+                  </span>
+                </div>
+
+                <div class="action-bar">
+                  <button type="button" id="btn-run-batch" class="btn btn-accent">
+                    ▶ Jalankan Seri Lengkap (1 → 10.000)
+                  </button>
+                  <button type="button" id="btn-clear-results" class="btn btn-ghost">
+                    Reset Hasil
+                  </button>
+                </div>
+
+                <div class="status-banner" id="bench-status" role="status" aria-live="polite">
+                  Siap menjalankan benchmark BST Pariwisata Indonesia.
+                </div>
+              </form>
+            </section>
+
+            <!-- Area Visualisasi & KPI -->
+            <div class="results-column">
+              <!-- KPI Ringkas -->
+              <section class="kpi-grid" aria-label="Ringkasan Hasil Pengujian Terakhir">
+                <article class="kpi-card">
+                  <span class="kpi-label">Iteratif (n terbesar)</span>
+                  <strong class="kpi-value text-iter" id="kpi-iter">—</strong>
+                  <span class="kpi-meta" id="kpi-iter-meta">Explicit Stack (Heap)</span>
+                </article>
+                <article class="kpi-card">
+                  <span class="kpi-label">Rekursif (n terbesar)</span>
+                  <strong class="kpi-value text-rec" id="kpi-rec">—</strong>
+                  <span class="kpi-meta" id="kpi-rec-meta">Call Stack (Fungsi)</span>
+                </article>
+                <article class="kpi-card">
+                  <span class="kpi-label">Tinggi Pohon / Max Stack</span>
+                  <strong class="kpi-value" id="kpi-height">—</strong>
+                  <span class="kpi-meta" id="kpi-height-meta">Kompleksitas Ruang O(h)</span>
+                </article>
+                <article class="kpi-card">
+                  <span class="kpi-label">Ringkasan Efisiensi</span>
+                  <strong class="kpi-value kpi-verdict" id="kpi-verdict">—</strong>
+                  <span class="kpi-meta" id="kpi-verdict-meta">Kelas Waktu: Θ(n)</span>
+                </article>
+              </section>
+
+              <!-- Grafik Running Time (Feature 5) -->
+              <section class="card chart-card" aria-labelledby="chart-heading">
+                <div class="card-header-row">
+                  <div>
+                    <h2 id="chart-heading">Visualisasi Grafik Running Time</h2>
+                    <p class="card-desc">Arahkan kursor pada titik data untuk melihat detail waktu dan kedalaman stack.</p>
+                  </div>
+                  <div class="chart-toolbar" role="toolbar" aria-label="Kontrol tampilan grafik">
+                    <div class="segmented-mini" role="group" aria-label="Pilih metrik grafik">
+                      <button type="button" class="seg-btn is-active" data-metric="time">Waktu (ms)</button>
+                      <button type="button" class="seg-btn" data-metric="stack">Stack (O(h))</button>
+                    </div>
+                    <div class="segmented-mini" role="group" aria-label="Pilih skala sumbu">
+                      <button type="button" class="seg-btn is-active" data-scale="linear">Linear</button>
+                      <button type="button" class="seg-btn" data-scale="log">Log</button>
+                    </div>
+                    <button type="button" id="btn-export-png" class="btn btn-sm btn-outline">
+                      ⬇ Unduh PNG
+                    </button>
+                  </div>
+                </div>
+
+                <div class="chart-stage">
+                  <canvas id="benchmark-canvas" aria-label="Grafik perbandingan running time traversal BST iteratif vs rekursif"></canvas>
+                  <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- Tabel Perbandingan Running Time (Feature 4) -->
+          <section class="card table-card" aria-labelledby="bench-table-heading">
+            <div class="card-header-row">
+              <div>
+                <h2 id="bench-table-heading">Tabel Perbandingan Running Time: Iteratif vs Rekursif</h2>
+                <p class="card-desc">Hasil pengukuran rata-rata presisi tinggi per ukuran input <em>n</em> beserta verifikasi kesamaan urutan output.</p>
+              </div>
+              <div class="table-actions">
+                <button type="button" id="btn-export-csv" class="btn btn-sm btn-outline">
+                  ⬇ Unduh CSV
+                </button>
+              </div>
+            </div>
+
+            <div tabindex="0" role="region" aria-labelledby="bench-table-caption" class="table-wrapper">
+              <table id="benchmark-table" class="data-table bench-table">
+                <caption id="bench-table-caption" class="visually-hidden">
+                  Tabel perbandingan running time dan kedalaman stack traversal BST iteratif vs rekursif
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Input Size (n)</th>
+                    <th scope="col">Skenario BST</th>
+                    <th scope="col">Traversal</th>
+                    <th scope="col">Tinggi (h)</th>
+                    <th scope="col">Iteratif (ms)</th>
+                    <th scope="col">Rekursif (ms)</th>
+                    <th scope="col">Max Stack (I / R)</th>
+                    <th scope="col">Perbandingan / Status</th>
+                  </tr>
+                </thead>
+                <tbody id="benchmark-tbody">
+                  <tr>
+                    <td colspan="8" class="empty-cell">Menjalankan benchmark awal…</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: EKSPLORASI & CARI RATING BST ==================== -->
+      <section role="tabpanel" id="panel-explorer" aria-labelledby="tab-explorer" hidden="until-found">
+        <div class="panel-inner">
+          <div class="explorer-top">
+            <!-- Form Pencarian Rating BST -->
+            <section class="card" aria-labelledby="search-bst-heading">
+              <div class="card-header">
+                <h2 id="search-bst-heading">Pencarian Destinasi Berdasarkan Rating (BST Pruning)</h2>
+                <p class="card-desc">
+                  Buktikan manfaat penyusunan BST berdasarkan <em>rating</em>: cabang pohon di luar rentang rating langsung dipangkas
+                  sehingga jumlah node yang diperiksa jauh lebih kecil dibanding pemindaian linear O(n).
+                </p>
+              </div>
+
+              <search>
+                <form id="rating-search-form" class="search-form-grid" aria-labelledby="search-bst-heading">
+                  <div class="field-item">
+                    <label for="search-min-rating">Rating Minimum</label>
+                    <input type="number" id="search-min-rating" name="minRating" min="3.4" max="5.0" step="0.1" value="4.7" required>
+                  </div>
+                  <div class="field-item">
+                    <label for="search-max-rating">Rating Maksimum</label>
+                    <input type="number" id="search-max-rating" name="maxRating" min="3.4" max="5.0" step="0.1" value="5.0" required>
+                  </div>
+                  <div class="field-item">
+                    <label for="filter-city">Filter Kota</label>
+                    <select id="filter-city" name="city">
+                      <option value="ALL">Semua Kota (5 Kota)</option>
+                    </select>
+                  </div>
+                  <div class="field-item">
+                    <label for="filter-category">Filter Kategori</label>
+                    <select id="filter-category" name="category">
+                      <option value="ALL">Semua Kategori</option>
+                    </select>
+                  </div>
+                  <div class="field-item">
+                    <label for="explorer-traversal">Urutan Traversal Tampilan</label>
+                    <select id="explorer-traversal" name="explorerTraversal">
+                      <option value="inorder-desc">Inorder Menurun (Rating Tertinggi → Terendah)</option>
+                      <option value="inorder">Inorder Menaik (Rating Terendah → Tertinggi)</option>
+                      <option value="preorder">Preorder (Root → Kiri → Kanan)</option>
+                      <option value="postorder">Postorder (Kiri → Kanan → Root)</option>
+                    </select>
+                  </div>
+                  <div class="field-item">
+                    <label for="explorer-method">Metode Eksekusi</label>
+                    <select id="explorer-method" name="explorerMethod">
+                      <option value="iterative">Iteratif (Explicit Stack)</option>
+                      <option value="recursive">Rekursif (Call Stack)</option>
+                    </select>
+                  </div>
+                  <div class="field-actions">
+                    <button type="submit" class="btn btn-primary">🔍 Cari di BST</button>
+                    <button type="button" id="btn-show-all-dest" class="btn btn-ghost">Tampilkan Semua 437 Destinasi</button>
+                  </div>
+                </form>
+              </search>
+
+              <!-- Hasil Metrik Efisiensi Pencarian -->
+              <div class="pruning-metrics" id="pruning-metrics" role="status" aria-live="polite"></div>
+            </section>
+          </div>
+
+          <!-- Tabel Hasil Destinasi Wisata -->
+          <section class="card table-card" aria-labelledby="dest-table-heading">
+            <div class="card-header-row">
+              <div>
+                <h2 id="dest-table-heading">Daftar Destinasi Wisata Indonesia Hasil Traversal / Pencarian BST</h2>
+                <p class="card-desc" id="dest-result-subtitle">Klik tombol "Detail" pada destinasi untuk melihat deskripsi, rata-rata rating pengguna, demografi pengunjung, dan paket wisata terkait.</p>
+              </div>
+              <div class="badge-pill-soft" id="dest-count-badge">0 Destinasi</div>
+            </div>
+
+            <div tabindex="0" role="region" aria-labelledby="dest-table-caption" class="table-wrapper tall-table">
+              <table class="data-table dest-table">
+                <caption id="dest-table-caption" class="visually-hidden">
+                  Daftar destinasi wisata Indonesia hasil traversal atau pencarian rating pada BST
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Urutan</th>
+                    <th scope="col">Nama Destinasi</th>
+                    <th scope="col">Rating BST</th>
+                    <th scope="col">Kota</th>
+                    <th scope="col">Kategori</th>
+                    <th scope="col">Harga Tiket</th>
+                    <th scope="col">Ulasan</th>
+                    <th scope="col">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="destinations-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: VISUALISASI POHON & ANIMASI ==================== -->
+      <section role="tabpanel" id="panel-visualizer" aria-labelledby="tab-visualizer" hidden="until-found">
+        <div class="panel-inner">
+          <section class="card" aria-labelledby="viz-heading">
+            <div class="card-header-row">
+              <div>
+                <h2 id="viz-heading">Visualisasi Pohon BST &amp; Animasi Langkah Traversal</h2>
+                <p class="card-desc">
+                  Amati bagaimana algoritma <strong>Iteratif (Explicit Stack)</strong> dan <strong>Rekursif (Call Stack)</strong>
+                  mengunjungi setiap node destinasi wisata secara langkah-demi-langkah.
+                </p>
+              </div>
+              <div class="viz-legend" aria-label="Legenda warna node pohon">
+                <span class="leg-item"><i class="dot dot-default"></i>Belum dikunjungi</span>
+                <span class="leg-item"><i class="dot dot-stacked"></i>Di dalam Stack</span>
+                <span class="leg-item"><i class="dot dot-active"></i>Node Aktif</span>
+                <span class="leg-item"><i class="dot dot-visited"></i>Sudah Dikunjungi</span>
+              </div>
+            </div>
+
+            <form id="viz-controls" class="viz-toolbar" aria-label="Kontrol Visualisasi Pohon BST">
+              <div class="viz-field">
+                <label for="viz-size">Jumlah Node</label>
+                <select id="viz-size">
+                  <option value="7">7 Destinasi</option>
+                  <option value="11" selected>11 Destinasi</option>
+                  <option value="15">15 Destinasi</option>
+                  <option value="21">21 Destinasi</option>
+                </select>
+              </div>
+              <div class="viz-field">
+                <label for="viz-scenario">Struktur BST</label>
+                <select id="viz-scenario">
+                  <option value="balanced" selected>Best Case — Balanced BST</option>
+                  <option value="dataset">Average Case — Urutan Dataset</option>
+                  <option value="skewed">Worst Case — Skewed BST</option>
+                </select>
+              </div>
+              <div class="viz-field">
+                <label for="viz-traversal">Traversal</label>
+                <select id="viz-traversal">
+                  <option value="inorder" selected>Inorder (L → Root → R)</option>
+                  <option value="preorder">Preorder (Root → L → R)</option>
+                  <option value="postorder">Postorder (L → R → Root)</option>
+                </select>
+              </div>
+              <div class="viz-field">
+                <label for="viz-method">Algoritma</label>
+                <select id="viz-method">
+                  <option value="iterative" selected>Iteratif (Explicit Stack)</option>
+                  <option value="recursive">Rekursif (Call Stack)</option>
+                </select>
+              </div>
+              <div class="viz-field">
+                <label for="viz-speed">Kecepatan</label>
+                <select id="viz-speed">
+                  <option value="950">Lambat</option>
+                  <option value="520" selected>Normal</option>
+                  <option value="220">Cepat</option>
+                </select>
+              </div>
+              <div class="viz-play-controls">
+                <button type="button" id="btn-viz-play" class="btn btn-primary">▶ Mulai</button>
+                <button type="button" id="btn-viz-step" class="btn btn-outline">⏭ Langkah</button>
+                <button type="button" id="btn-viz-reset" class="btn btn-ghost">↺ Ulang</button>
+              </div>
+            </form>
+
+            <div class="viz-workspace">
+              <div class="viz-canvas-wrap" tabindex="0" role="region" aria-label="Diagram pohon Binary Search Tree">
+                <svg id="tree-svg" role="img" aria-label="Diagram Binary Search Tree destinasi wisata"></svg>
+              </div>
+
+              <aside class="viz-sidebar">
+                <div class="viz-step-box" role="status" aria-live="polite">
+                  <div class="viz-step-meta">
+                    <span>Langkah <strong id="viz-step-num">0</strong> / <span id="viz-step-total">0</span></span>
+                    <span class="badge-pill-soft" id="viz-height-badge">Tinggi h = 0</span>
+                  </div>
+                  <p id="viz-step-note">Tekan <strong>Mulai</strong> atau <strong>Langkah</strong> untuk menelusuri pohon BST.</p>
+                </div>
+
+                <div class="viz-stack-box">
+                  <h3 id="viz-stack-title">Isi Explicit Stack (Top di Atas)</h3>
+                  <ol id="viz-stack-list" class="stack-list"></ol>
+                </div>
+
+                <div class="viz-output-box">
+                  <h3>Urutan Output Traversal</h3>
+                  <ol id="viz-output-list" class="output-list"></ol>
+                </div>
+              </aside>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: PSEUDOCODE & ANALISIS ==================== -->
+      <section role="tabpanel" id="panel-analysis" aria-labelledby="tab-analysis" hidden="until-found">
+        <div class="panel-inner">
+          <section class="card" aria-labelledby="theory-heading">
+            <div class="card-header">
+              <h2 id="theory-heading">Analisis Kompleksitas Asimtotik &amp; Perbandingan Algoritma</h2>
+              <p class="card-desc">
+                Ringkasan teoritis relasi rekurensi, analisis operasi dasar, dan perbandingan efisiensi untuk Laporan Tugas Besar.
+              </p>
+            </div>
+
+            <div class="analysis-grid">
+              <article class="theory-box">
+                <h3>1. Analisis Algoritma Iteratif — Θ(n)</h3>
+                <p>
+                  Algoritma traversal iteratif (Inorder, Preorder, Postorder) memanfaatkan struktur data
+                  <strong>Explicit Stack</strong> di memori <em>heap</em> untuk menggantikan rekursi fungsi.
+                </p>
+                <ul>
+                  <li><strong>Operasi Dasar:</strong> Operasi <code>push</code>, <code>pop</code>, dan kunjungan node.</li>
+                  <li><strong>Hitungan Operasi:</strong> Setiap dari <em>n</em> node dimasukkan ke stack tepat <strong>1 kali</strong> dan dikeluarkan tepat <strong>1 kali</strong>, sehingga total operasi adalah <code>T(n) = c₁·2n + c₂·n = Θ(n) ∈ O(n)</code>.</li>
+                  <li><strong>Kompleksitas Ruang:</strong> <code>S(n) = O(h)</code>, dengan <code>h = ⌊log₂ n⌋ + 1</code> pada <em>Balanced BST</em> (Best Case) dan <code>h = n</code> pada <em>Skewed BST</em> (Worst Case).</li>
+                  <li><strong>Keunggulan Utama:</strong> Bebas dari batas <em>call stack</em> sistem, tidak rentan <code>StackOverflowError</code> / <code>RecursionError</code> pada pohon miring berukuran besar.</li>
+                </ul>
+              </article>
+
+              <article class="theory-box">
+                <h3>2. Analisis Algoritma Rekursif — Θ(n)</h3>
+                <p>
+                  Algoritma traversal rekursif memanggil dirinya sendiri pada subpohon kiri dan kanan sesuai definisi induktif pohon biner,
+                  menggunakan <strong>Call Stack</strong> sistem secara implisit.
+                </p>
+                <ul>
+                  <li><strong>Relasi Rekurensi:</strong> <code>T(n) = T(k) + T(n − k − 1) + c</code>, dengan basis <code>T(0) = c₀</code>, di mana <code>k</code> adalah jumlah node pada subpohon kiri.</li>
+                  <li><strong>Pembuktian (Substitusi):</strong> Asumsikan <code>T(m) = (c + c₀)m + c₀</code>. Maka:
+                    <code>T(n) = [(c+c₀)k + c₀] + [(c+c₀)(n−k−1) + c₀] + c = (c+c₀)n + c₀ = Θ(n) ∈ O(n)</code>.</li>
+                  <li><strong>Kompleksitas Ruang:</strong> <code>S(n) = O(h)</code> frame aktif pada <em>call stack</em>.</li>
+                  <li><strong>Kelemahan Utama:</strong> Pada <em>Skewed BST</em> (<code>h = n</code>), pemanggilan fungsi berulang menimbulkan <em>overhead</em> frame stack dan dapat memicu <strong>Stack Overflow</strong> pada <em>n</em> besar.</li>
+                </ul>
+              </article>
+            </div>
+
+            <!-- Tabel Ringkas Perbandingan -->
+            <div tabindex="0" role="region" aria-labelledby="summary-cmp-caption" class="table-wrapper" style="margin-block-start: 1.25rem;">
+              <table class="data-table cmp-table">
+                <caption id="summary-cmp-caption" class="visually-hidden">Ringkasan perbandingan karakteristik traversal BST iteratif vs rekursif</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Aspek Evaluasi</th>
+                    <th scope="col">Traversal Iteratif (Explicit Stack)</th>
+                    <th scope="col">Traversal Rekursif (Call Stack)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Kompleksitas Waktu (Best / Avg / Worst)</th>
+                    <td><code>Θ(n)</code> / <code>O(n)</code> — selalu linier</td>
+                    <td><code>Θ(n)</code> / <code>O(n)</code> — selalu linier</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Kompleksitas Ruang — Best Case (Balanced)</th>
+                    <td><code>O(log n)</code> di memori heap</td>
+                    <td><code>O(log n)</code> di call stack</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Kompleksitas Ruang — Worst Case (Skewed)</th>
+                    <td><code>O(n)</code> di heap — <strong>tetap aman</strong></td>
+                    <td><code>O(n)</code> di call stack — <strong>risiko Stack Overflow</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Overhead Eksekusi Konstan</th>
+                    <td>Lebih rendah (tanpa alokasi frame pemanggilan fungsi)</td>
+                    <td>Lebih tinggi (push/pop activation record setiap panggilan)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Keterbacaan &amp; Pemeliharaan Kode</th>
+                    <td>Sedikit lebih panjang (khususnya Postorder 1-stack)</td>
+                    <td>Sangat ringkas (3–5 baris), mencerminkan definisi matematis</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Rekomendasi pada Sistem Pariwisata</th>
+                    <td><strong>Terbaik untuk produksi</strong> &amp; data besar/dinamis yang bisa tidak seimbang</td>
+                    <td>Cocok untuk BST seimbang (AVL/Red-Black) dengan tinggi terjamin <code>O(log n)</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Pseudocode Side-by-Side -->
+          <section class="card" aria-labelledby="pseudo-heading" style="margin-block-start: 1.25rem;">
+            <div class="card-header">
+              <h2 id="pseudo-heading">Pseudocode Algoritma (Preorder, Inorder, Postorder)</h2>
+              <p class="card-desc">Implementasi referensi yang digunakan pada aplikasi web dan skrip benchmark Python.</p>
+            </div>
+
+            <div class="code-grid">
+              <article class="code-card">
+                <h3>Inorder — Iteratif vs Rekursif</h3>
+                <pre><code>// ITERATIF — O(n) waktu, O(h) ruang heap
+function InorderIterative(root):
+  stack ← [], result ← [], curr ← root
+  while curr ≠ null or stack is not empty:
+    while curr ≠ null:
+      stack.push(curr)
+      curr ← curr.left
+    curr ← stack.pop()
+    result.push(curr.data)
+    curr ← curr.right
+  return result
+
+// REKURSIF — T(n) = T(k) + T(n-k-1) + c = Θ(n)
+function InorderRecursive(node, result):
+  if node = null then return
+  InorderRecursive(node.left, result)
+  result.push(node.data)
+  InorderRecursive(node.right, result)</code></pre>
+              </article>
+
+              <article class="code-card">
+                <h3>Preorder — Iteratif vs Rekursif</h3>
+                <pre><code>// ITERATIF — O(n) waktu, O(h) ruang heap
+function PreorderIterative(root):
+  if root = null then return []
+  stack ← [root], result ← []
+  while stack is not empty:
+    curr ← stack.pop()
+    result.push(curr.data)
+    if curr.right ≠ null then stack.push(curr.right)
+    if curr.left  ≠ null then stack.push(curr.left)
+  return result
+
+// REKURSIF — T(n) = T(k) + T(n-k-1) + c = Θ(n)
+function PreorderRecursive(node, result):
+  if node = null then return
+  result.push(node.data)
+  PreorderRecursive(node.left, result)
+  PreorderRecursive(node.right, result)</code></pre>
+              </article>
+
+              <article class="code-card full-span">
+                <h3>Postorder — Iteratif (Single Stack) vs Rekursif</h3>
+                <pre><code>// ITERATIF (1 Stack) — O(n) waktu, O(h) ruang heap
+function PostorderIterative(root):
+  stack ← [], result ← [], curr ← root, lastVisited ← null
+  while curr ≠ null or stack is not empty:
+    if curr ≠ null:
+      stack.push(curr); curr ← curr.left
+    else:
+      peek ← stack.top()
+      if peek.right ≠ null and lastVisited ≠ peek.right:
+        curr ← peek.right
+      else:
+        result.push(peek.data)
+        lastVisited ← stack.pop()
+  return result
+
+// REKURSIF — T(n) = T(k) + T(n-k-1) + c = Θ(n)
+function PostorderRecursive(node, result):
+  if node = null then return
+  PostorderRecursive(node.left, result)
+  PostorderRecursive(node.right, result)
+  result.push(node.data)</code></pre>
+              </article>
+            </div>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ======================== MODAL DETAIL DESTINASI ======================== -->
+  <dialog id="dest-dialog" class="detail-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <div>
+        <span class="badge-pill-soft" id="dialog-category">Kategori</span>
+        <h2 id="dialog-title">Nama Destinasi</h2>
+      </div>
+      <button type="button" id="dialog-close" class="btn-icon-close" aria-label="Tutup detail destinasi">✕</button>
+    </div>
+    <div class="dialog-body" id="dialog-body"></div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Tugas Besar Analisis Kompleksitas Algoritma — Semester Ganjil 2026/2027</p>
+      <p>Dataset: Indonesia Tourism Destination Dataset (437 Destinasi · 10.000 Rating · 100 Paket · 300 Wisatawan)</p>
+    </div>
+  </footer>
+
+  <!-- Scripts (tanpa dependensi eksternal, dapat dibuka via server lokal maupun langsung) -->
+  <script src="js/dataset.js"></script>
+  <script src="js/bst.js"></script>
+  <script src="js/benchmark.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/tree_viz.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
