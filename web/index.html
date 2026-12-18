@@ -66,7 +66,7 @@
         </button>
         <button type="button" role="tab" id="tab-analysis" aria-selected="false" tabindex="-1" data-panel="panel-analysis">
           <span class="tab-icon" aria-hidden="true">📘</span>
-          <span>Pseudocode &amp; Analisis</span>
+          <span>Kode C++ &amp; Analisis</span>
         </button>
       </div>
 
@@ -589,80 +589,98 @@
             </div>
           </section>
 
-          <!-- Pseudocode Side-by-Side -->
+          <!-- Implementasi C++ Side-by-Side (Code::Blocks 3-File Modular) -->
           <section class="card" aria-labelledby="pseudo-heading" style="margin-block-start: 1.25rem;">
             <div class="card-header">
-              <h2 id="pseudo-heading">Pseudocode Algoritma (Preorder, Inorder, Postorder)</h2>
-              <p class="card-desc">Implementasi referensi yang digunakan pada aplikasi web dan skrip benchmark Python.</p>
+              <h2 id="pseudo-heading">Algoritma Traversal dalam Bahasa C++ (Struktur Code::Blocks)</h2>
+              <p class="card-desc">Implementasi modular 3 file (<code>list.h</code>, <code>list.cpp</code>, <code>main.cpp</code>) hanya dengan <code>#include &lt;iostream&gt;</code> &amp; <code>#include "list.h"</code> (Explicit Stack manual tanpa STL).</p>
             </div>
 
             <div class="code-grid">
               <article class="code-card">
-                <h3>Inorder — Iteratif vs Rekursif</h3>
+                <h3>Inorder (list.cpp) — Iteratif vs Rekursif</h3>
                 <pre><code>// ITERATIF — O(n) waktu, O(h) ruang heap
-function InorderIterative(root):
-  stack ← [], result ← [], curr ← root
-  while curr ≠ null or stack is not empty:
-    while curr ≠ null:
-      stack.push(curr)
-      curr ← curr.left
-    curr ← stack.pop()
-    result.push(curr.data)
-    curr ← curr.right
-  return result
+void inorderIterative(adrNode root) {
+  Stack S;
+  createStack(S);
+  adrNode curr = root;
+  while (curr != NULL || !isEmptyStack(S)) {
+    while (curr != NULL) {
+      push(S, curr);
+      curr = curr-&gt;left;
+    }
+    curr = pop(S);
+    visitNode(curr);
+    curr = curr-&gt;right;
+  }
+}
 
 // REKURSIF — T(n) = T(k) + T(n-k-1) + c = Θ(n)
-function InorderRecursive(node, result):
-  if node = null then return
-  InorderRecursive(node.left, result)
-  result.push(node.data)
-  InorderRecursive(node.right, result)</code></pre>
+void inorderRecursive(adrNode root) {
+  if (root == NULL) return;
+  inorderRecursive(root-&gt;left);
+  visitNode(root);
+  inorderRecursive(root-&gt;right);
+}</code></pre>
               </article>
 
               <article class="code-card">
-                <h3>Preorder — Iteratif vs Rekursif</h3>
+                <h3>Preorder (list.cpp) — Iteratif vs Rekursif</h3>
                 <pre><code>// ITERATIF — O(n) waktu, O(h) ruang heap
-function PreorderIterative(root):
-  if root = null then return []
-  stack ← [root], result ← []
-  while stack is not empty:
-    curr ← stack.pop()
-    result.push(curr.data)
-    if curr.right ≠ null then stack.push(curr.right)
-    if curr.left  ≠ null then stack.push(curr.left)
-  return result
+void preorderIterative(adrNode root) {
+  if (root == NULL) return;
+  Stack S;
+  createStack(S);
+  push(S, root);
+  while (!isEmptyStack(S)) {
+    adrNode curr = pop(S);
+    visitNode(curr);
+    if (curr-&gt;right != NULL) push(S, curr-&gt;right);
+    if (curr-&gt;left  != NULL) push(S, curr-&gt;left);
+  }
+}
 
 // REKURSIF — T(n) = T(k) + T(n-k-1) + c = Θ(n)
-function PreorderRecursive(node, result):
-  if node = null then return
-  result.push(node.data)
-  PreorderRecursive(node.left, result)
-  PreorderRecursive(node.right, result)</code></pre>
+void preorderRecursive(adrNode root) {
+  if (root == NULL) return;
+  visitNode(root);
+  preorderRecursive(root-&gt;left);
+  preorderRecursive(root-&gt;right);
+}</code></pre>
               </article>
 
               <article class="code-card full-span">
-                <h3>Postorder — Iteratif (Single Stack) vs Rekursif</h3>
-                <pre><code>// ITERATIF (1 Stack) — O(n) waktu, O(h) ruang heap
-function PostorderIterative(root):
-  stack ← [], result ← [], curr ← root, lastVisited ← null
-  while curr ≠ null or stack is not empty:
-    if curr ≠ null:
-      stack.push(curr); curr ← curr.left
-    else:
-      peek ← stack.top()
-      if peek.right ≠ null and lastVisited ≠ peek.right:
-        curr ← peek.right
-      else:
-        result.push(peek.data)
-        lastVisited ← stack.pop()
-  return result
+                <h3>Postorder (list.cpp) — Iteratif (Single Stack) vs Rekursif</h3>
+                <pre><code>// ITERATIF (1 Stack Manual) — O(n) waktu, O(h) ruang heap
+void postorderIterative(adrNode root) {
+  Stack S;
+  createStack(S);
+  adrNode curr = root;
+  adrNode lastVisited = NULL;
+  while (curr != NULL || !isEmptyStack(S)) {
+    if (curr != NULL) {
+      push(S, curr);
+      curr = curr-&gt;left;
+    } else {
+      adrNode topNode = peek(S);
+      if (topNode-&gt;right != NULL &amp;&amp; lastVisited != topNode-&gt;right) {
+        curr = topNode-&gt;right;
+      } else {
+        visitNode(topNode);
+        lastVisited = topNode;
+        pop(S);
+      }
+    }
+  }
+}
 
 // REKURSIF — T(n) = T(k) + T(n-k-1) + c = Θ(n)
-function PostorderRecursive(node, result):
-  if node = null then return
-  PostorderRecursive(node.left, result)
-  PostorderRecursive(node.right, result)
-  result.push(node.data)</code></pre>
+void postorderRecursive(adrNode root) {
+  if (root == NULL) return;
+  postorderRecursive(root-&gt;left);
+  postorderRecursive(root-&gt;right);
+  visitNode(root);
+}</code></pre>
               </article>
             </div>
           </section>

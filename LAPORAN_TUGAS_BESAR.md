@@ -53,57 +53,143 @@ Fokus utama tugas besar ini adalah membandingkan efisiensi nyata (*running time*
 
 ## 4. Deskripsi Algoritma Iteratif dan Rekursif
 
-### 4.1 Struktur Node dan Kunci Komposit BST
-Setiap node BST menyimpan `(rating, recordId, data, left, right)` dengan pembanding deterministik:
+### 4.1 Struktur File Code::Blocks (`list.h`) — Node BST, Explicit Stack, dan Prototipe
+Implementasi bahasa C++ disusun mengikuti struktur modular **Code::Blocks** yang terdiri dari tiga berkas: `list.h`, `list.cpp`, dan `main.cpp`, dengan batasan pustaka standar **hanya `#include <iostream>`** (tanpa STL `<stack>` maupun `<vector>`). Struktur *Explicit Stack* dibangun secara manual berbasis *linked list* di memori *heap*.
 
-```text
-function CompareKey(a, b):
-    if a.rating ≠ b.rating then
-        return a.rating - b.rating
-    return a.recordId - b.recordId
+```cpp
+// File: list.h
+#ifndef LIST_H_INCLUDED
+#define LIST_H_INCLUDED
+
+#include <iostream>
+using namespace std;
+
+struct infotype {
+    int rating;
+    int recordId;
+    int placeId;
+};
+
+typedef struct Node *adrNode;
+struct Node {
+    infotype info;
+    adrNode left;
+    adrNode right;
+};
+
+// Explicit Stack manual berbasis Linked List (memori heap, tanpa <stack>)
+typedef struct StackElmt *adrStack;
+struct StackElmt {
+    adrNode data;
+    adrStack next;
+};
+
+struct Stack {
+    adrStack top;
+};
+
+// Primitif BST & Explicit Stack
+adrNode createNode(int rating, int recordId, int placeId);
+int compareKey(infotype a, infotype b);
+void insertBST(adrNode &root, adrNode p);
+void visitNode(adrNode p);
+void createStack(Stack &S);
+bool isEmptyStack(Stack S);
+void push(Stack &S, adrNode p);
+adrNode pop(Stack &S);
+adrNode peek(Stack S);
+
+// Traversal Iteratif & Rekursif
+void inorderIterative(adrNode root);
+void preorderIterative(adrNode root);
+void postorderIterative(adrNode root);
+void inorderRecursive(adrNode root);
+void preorderRecursive(adrNode root);
+void postorderRecursive(adrNode root);
+
+#endif // LIST_H_INCLUDED
 ```
 
-### 4.2 Algoritma Traversal Iteratif (Explicit Stack)
-Pendekatan iteratif menggantikan rekursi dengan struktur data **Explicit Stack** di memori *heap*.
+### 4.2 Algoritma Traversal Iteratif (`list.cpp` — Explicit Stack)
+Pendekatan iteratif menggantikan rekursi dengan struktur data **Explicit Stack** manual di memori *heap* (diimplementasikan di `list.cpp` dengan `#include "list.h"`).
 
-```text
-// 1. INORDER ITERATIF — O(n)
-function InorderIterative(root):
-    stack ← [], result ← [], curr ← root
-    while curr ≠ null or stack is not empty:
-        while curr ≠ null:
-            stack.push(curr)
-            curr ← curr.left
-        curr ← stack.pop()
-        result.push(curr.data)
-        curr ← curr.right
-    return result
+```cpp
+// File: list.cpp
+#include "list.h"
 
-// 2. PREORDER ITERATIF — O(n)
-function PreorderIterative(root):
-    if root = null then return []
-    stack ← [root], result ← []
-    while stack is not empty:
-        curr ← stack.pop()
-        result.push(curr.data)
-        if curr.right ≠ null then stack.push(curr.right)
-        if curr.left  ≠ null then stack.push(curr.left)
-    return result
+int compareKey(infotype a, infotype b) {
+    if (a.rating != b.rating) return a.rating - b.rating;
+    return a.recordId - b.recordId;
+}
 
-// 3. POSTORDER ITERATIF (1-Stack) — O(n)
-function PostorderIterative(root):
-    stack ← [], result ← [], curr ← root, lastVisited ← null
-    while curr ≠ null or stack is not empty:
-        if curr ≠ null:
-            stack.push(curr); curr ← curr.left
-        else:
-            peek ← stack.top()
-            if peek.right ≠ null and lastVisited ≠ peek.right:
-                curr ← peek.right
-            else:
-                result.push(peek.data)
-                lastVisited ← stack.pop()
-    return result
+void push(Stack &S, adrNode p) {
+    adrStack elm = new StackElmt;
+    elm->data = p;
+    elm->next = S.top;
+    S.top = elm;
+}
+
+adrNode pop(Stack &S) {
+    if (S.top == NULL) return NULL;
+    adrStack elm = S.top;
+    adrNode val = elm->data;
+    S.top = elm->next;
+    delete elm;
+    return val;
+}
+
+// 1. INORDER ITERATIF — O(n) waktu, O(h) ruang heap
+void inorderIterative(adrNode root) {
+    Stack S;
+    createStack(S);
+    adrNode curr = root;
+    while (curr != NULL || !isEmptyStack(S)) {
+        while (curr != NULL) {
+            push(S, curr);
+            curr = curr->left;
+        }
+        curr = pop(S);
+        visitNode(curr);
+        curr = curr->right;
+    }
+}
+
+// 2. PREORDER ITERATIF — O(n) waktu, O(h) ruang heap
+void preorderIterative(adrNode root) {
+    if (root == NULL) return;
+    Stack S;
+    createStack(S);
+    push(S, root);
+    while (!isEmptyStack(S)) {
+        adrNode curr = pop(S);
+        visitNode(curr);
+        if (curr->right != NULL) push(S, curr->right);
+        if (curr->left  != NULL) push(S, curr->left);
+    }
+}
+
+// 3. POSTORDER ITERATIF (1-Stack + lastVisited) — O(n) waktu, O(h) ruang heap
+void postorderIterative(adrNode root) {
+    Stack S;
+    createStack(S);
+    adrNode curr = root;
+    adrNode lastVisited = NULL;
+    while (curr != NULL || !isEmptyStack(S)) {
+        if (curr != NULL) {
+            push(S, curr);
+            curr = curr->left;
+        } else {
+            adrNode topNode = peek(S);
+            if (topNode->right != NULL && lastVisited != topNode->right) {
+                curr = topNode->right;
+            } else {
+                visitNode(topNode);
+                lastVisited = topNode;
+                pop(S);
+            }
+        }
+    }
+}
 ```
 
 #### Analisis Kompleksitas Asimtotik Algoritma Iteratif
@@ -111,26 +197,51 @@ function PostorderIterative(root):
   $$T_{\text{iter}}(n) = (c_1 + c_2 + c_3)n = \Theta(n) \in O(n)$$
 - **Kompleksitas Ruang:** $S_{\text{iter}}(n) = O(h)$ di memori *heap* — yakni $O(\log n)$ pada *Balanced BST* (Best Case) dan $O(n)$ pada *Skewed BST* (Worst Case), **bebas risiko *Call Stack Overflow***.
 
-### 4.3 Algoritma Traversal Rekursif (Implicit Call Stack)
+### 4.3 Algoritma Traversal Rekursif (`list.cpp`) dan Program Utama (`main.cpp`)
 
-```text
-function InorderRecursive(node, result):
-    if node = null then return
-    InorderRecursive(node.left, result)
-    result.push(node.data)
-    InorderRecursive(node.right, result)
+```cpp
+// Lanjutan list.cpp — Traversal Rekursif (Implicit Call Stack)
 
-function PreorderRecursive(node, result):
-    if node = null then return
-    result.push(node.data)
-    PreorderRecursive(node.left, result)
-    PreorderRecursive(node.right, result)
+// 1. INORDER REKURSIF — T(n) = T(k) + T(n - k - 1) + c = Θ(n)
+void inorderRecursive(adrNode root) {
+    if (root == NULL) return;
+    inorderRecursive(root->left);
+    visitNode(root);
+    inorderRecursive(root->right);
+}
 
-function PostorderRecursive(node, result):
-    if node = null then return
-    PostorderRecursive(node.left, result)
-    PostorderRecursive(node.right, result)
-    result.push(node.data)
+// 2. PREORDER REKURSIF — T(n) = T(k) + T(n - k - 1) + c = Θ(n)
+void preorderRecursive(adrNode root) {
+    if (root == NULL) return;
+    visitNode(root);
+    preorderRecursive(root->left);
+    preorderRecursive(root->right);
+}
+
+// 3. POSTORDER REKURSIF — T(n) = T(k) + T(n - k - 1) + c = Θ(n)
+void postorderRecursive(adrNode root) {
+    if (root == NULL) return;
+    postorderRecursive(root->left);
+    postorderRecursive(root->right);
+    visitNode(root);
+}
+```
+
+```cpp
+// File: main.cpp
+#include "list.h"
+
+int main() {
+    adrNode root = NULL;
+    insertBST(root, createNode(3, 1, 179));
+    insertBST(root, createNode(2, 2, 344));
+    insertBST(root, createNode(5, 3, 5));
+    insertBST(root, createNode(3, 4, 373));
+
+    cout << "Inorder Iteratif : "; inorderIterative(root); cout << endl;
+    cout << "Inorder Rekursif : "; inorderRecursive(root); cout << endl;
+    return 0;
+}
 ```
 
 #### Analisis Kompleksitas Asimtotik Algoritma Rekursif

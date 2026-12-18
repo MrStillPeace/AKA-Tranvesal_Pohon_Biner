@@ -1,0 +1,15 @@
+# Word temporary lock files
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Code::Blocks build artifacts
+cpp_codeblocks/bin/
+cpp_codeblocks/obj/
+*.depend
+*.layout
